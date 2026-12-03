@@ -1,12 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio - Développeuse Web</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Manrope:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Animation d'ouverture (voir intro.js) -->
+    <div id="intro">
+        <canvas aria-hidden="true"></canvas>
+        <button type="button" class="ghost-button">Passer</button>
+    </div>
+    <noscript><style>#intro { display: none; }</style></noscript>
+    <script src="intro.js"></script>
+
     <nav>
         <ul>
             <li><a href="#accueil" class="nav-link">Accueil</a></li>
@@ -21,16 +32,16 @@
 
     <!-- Accueil -->
     <section id="accueil">
-        <div class="particles">
-            <div class="particle" style="top: 20%; left: 10%;"></div>
-            <div class="particle" style="top: 60%; left: 80%; animation-delay: 2s;"></div>
-            <div class="particle" style="top: 40%; left: 50%; animation-delay: 4s;"></div>
-            <div class="particle" style="top: 70%; left: 20%; animation-delay: 6s;"></div>
-            <div class="particle" style="top: 30%; left: 70%; animation-delay: 8s;"></div>
+        <div class="hero-text">
+            <h1>Daheu Tchawe<br>Olga Leslie</h1>
+            <p class="hero-subtitle">Développeuse Web, BTS SIO SLAM</p>
+            <div class="hero-actions">
+                <a href="#projets" class="cta-button">Voir mes projets</a>
+                <a href="../images/cvpro.pdf" class="ghost-button" target="_blank">Ouvrir mon CV</a>
+            </div>
         </div>
-        <h1>Daheu Tchawe<br> Olga Leslie<br></h1>
-        <strong><p class="hero-subtitle">Développeuse Web - BTS SIO SLAM</p></strong>
-        
+        <!-- Ta photo : images/portrait.jpg (verticale) -->
+        <div class="photo portrait" data-file="portrait.jpg"><img src="../images/moi.jpg" alt="Portrait d'Olga Daheu" onerror="this.remove()"></div>
     </section>
 
     <!-- À propos -->
@@ -38,198 +49,275 @@
         <h2>À propos de moi</h2>
         <div class="about-content">
             <div class="about-text">
-                <p>Bonjour ! Je suis étudiante en BTS SIO option SLAM (Solutions Logicielles et Applications Métiers).</p>
-                <p>Passionnée par le développement web et les nouvelles technologies, je me spécialise dans la création d'applications web modernes et performantes.</p>
-                <p>Mon objectif est de concevoir des solutions innovantes qui répondent aux besoins des utilisateurs tout en respectant les meilleures pratiques du développement.</p>
+                <p class="about-hello">Bonjour, moi c'est Olga.</p>
+                <p>Je suis étudiante en BTS SIO, option SLAM (Solutions Logicielles et Applications Métiers).</p>
+                <p>J'aime le développement web et les nouvelles technologies, et surtout créer des applications modernes qui fonctionnent bien.</p>
+                <p>Mon objectif : imaginer des solutions utiles aux personnes qui s'en servent, en respectant les bonnes pratiques du développement.</p>
             </div>
-            
+            <!-- Monogramme OD (dessiné en SVG, aucune image à ajouter) -->
+            <svg class="monogram" viewBox="0 0 400 400" role="img" aria-label="Monogramme OD, initiales d'Olga Daheu">
+                <defs>
+                    <linearGradient id="gradO" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#00d4ff"/>
+                        <stop offset="1" stop-color="#b84fff"/>
+                    </linearGradient>
+                    <linearGradient id="gradD" x1="1" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#ffffff"/>
+                        <stop offset="0.45" stop-color="#ff6b9d"/>
+                        <stop offset="1" stop-color="#b84fff"/>
+                    </linearGradient>
+                </defs>
+                <g class="orbit">
+                    <circle cx="200" cy="200" r="184" fill="none" stroke="url(#gradO)" stroke-width="1" opacity="0.7"/>
+                    <circle cx="200" cy="200" r="168" fill="none" stroke="#b84fff" stroke-width="1" stroke-dasharray="1 9" opacity="0.8"/>
+                    <circle cx="200" cy="16" r="5" fill="#00d4ff"/>
+                    <circle cx="359" cy="292" r="4" fill="#ff6b9d"/>
+                    <circle cx="41" cy="292" r="3" fill="#b84fff"/>
+                </g>
+                <g transform="translate(0 6)">
+                    <path fill="url(#gradO)" fill-rule="evenodd" d="M77 190a88 112 0 1 0 176 0a88 112 0 1 0 -176 0Z M110 190a55 106 0 1 0 110 0a55 106 0 1 0 -110 0Z"/>
+                    <path fill="url(#gradD)" stroke="#0a0a0a" stroke-width="7" paint-order="stroke" d="M170 130H218C290 130 327 170 327 220S290 310 218 310H170V305C186 304 190 300 190 290V150C190 140 186 136 170 135Z M218 135V305C265 305 292 272 292 220S265 135 218 135Z"/>
+                </g>
+                <path fill="#ffffff" d="M318 78Q321 96 339 99Q321 102 318 120Q315 102 297 99Q315 96 318 78Z"/>
+                <path fill="#ff6b9d" d="M76 316Q78 327 89 329Q78 331 76 342Q74 331 63 329Q74 327 76 316Z"/>
+            </svg>
         </div>
     </section>
 
     <!-- Compétences -->
     <section id="competences">
         <h2>Mes compétences</h2>
-        <div class="skills-grid">
-            <div class="skill-card">
-                <h3>Frontend</h3>
-                <p>HTML5</p>
-                <div class="skill-bar"><div class="skill-progress" data-width="90"></div></div>
-                <p>CSS3</p>
-                <div class="skill-bar"><div class="skill-progress" data-width="85"></div></div>
-                <p>JavaScript</p>
-                <div class="skill-bar"><div class="skill-progress" data-width="50"></div></div>
-                 <p>jQuery</p>
-                <div class="skill-bar"><div class="skill-progress" data-width="50"></div></div>
-                 <p>Node.js</p>
-                <div class="skill-bar"><div class="skill-progress" data-width="30"></div></div>
-            </div>
-            <div class="skill-card">
-                <h3>Backend</h3>
-                <p>PHP</p>
-                <div class="skill-bar"><div class="skill-progress" data-width="50"></div></div>
-                <p>MySQL</p>
-                <div class="skill-bar"><div class="skill-progress" data-width="80"></div></div>
-                <p>symfony</p>
-                <div class="skill-bar"><div class="skill-progress" data-width="10"></div></div>
-                <p>Python</p>
-                <div class="skill-bar"><div class="skill-progress" data-width="20"></div></div>
-                 <p>C#</p>
-                <div class="skill-bar"><div class="skill-progress" data-width="20"></div></div>
-            </div>
-            <div class="skill-card">
-                <h3>Outils</h3>
-                <p>Git / GitHub</p>
-                <div class="skill-bar"><div class="skill-progress" data-width="60"></div></div>
-                <p>VS Code</p>
-                <div class="skill-bar"><div class="skill-progress" data-width="90"></div></div>
-               <p>Bootstrap</p>
-                <div class="skill-bar"><div class="skill-progress" data-width="20"></div></div>
-                <p>Visual Studio</p>
-                <div class="skill-bar"><div class="skill-progress" data-width="80"></div></div>
-                 
-               
+        <!-- Logos : Devicon. Le chiffre après "level" règle l'anneau (sur 100). -->
+        <div class="skill-group">
+            <h3>Frontend</h3>
+            <ul class="skill-list">
+                <li class="skill">
+                    <div class="skill-ring" style="--level: 90" title="Niveau : 90 %">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/html5/html5-original.svg" alt="" width="46" height="46">
+                    </div>
+                    <span>HTML5</span>
+                </li>
+                <li class="skill">
+                    <div class="skill-ring" style="--level: 85" title="Niveau : 85 %">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/css3/css3-original.svg" alt="" width="46" height="46">
+                    </div>
+                    <span>CSS3</span>
+                </li>
+                <li class="skill">
+                    <div class="skill-ring" style="--level: 50" title="Niveau : 50 %">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/javascript/javascript-original.svg" alt="" width="46" height="46">
+                    </div>
+                    <span>JavaScript</span>
+                </li>
+                <li class="skill">
+                    <div class="skill-ring" style="--level: 50" title="Niveau : 50 %">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/jquery/jquery-original.svg" alt="" width="46" height="46">
+                    </div>
+                    <span>jQuery</span>
+                </li>
+                <li class="skill">
+                    <div class="skill-ring" style="--level: 30" title="Niveau : 30 %">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/nodejs/nodejs-original.svg" alt="" width="46" height="46">
+                    </div>
+                    <span>Node.js</span>
+                </li>
+            </ul>
+        </div>
+        <div class="skill-group">
+            <h3>Backend</h3>
+            <ul class="skill-list">
+                <li class="skill">
+                    <div class="skill-ring" style="--level: 50" title="Niveau : 50 %">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/php/php-original.svg" alt="" width="46" height="46">
+                    </div>
+                    <span>PHP</span>
+                </li>
+                <li class="skill">
+                    <div class="skill-ring" style="--level: 80" title="Niveau : 80 %">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/mysql/mysql-original.svg" alt="" width="46" height="46">
+                    </div>
+                    <span>MySQL</span>
+                </li>
+                <li class="skill">
+                    <div class="skill-ring" style="--level: 10" title="Niveau : 10 %">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/symfony/symfony-original.svg" alt="" width="46" height="46">
+                    </div>
+                    <span>Symfony</span>
+                </li>
+                <li class="skill">
+                    <div class="skill-ring" style="--level: 20" title="Niveau : 20 %">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/python/python-original.svg" alt="" width="46" height="46">
+                    </div>
+                    <span>Python</span>
+                </li>
+                <li class="skill">
+                    <div class="skill-ring" style="--level: 20" title="Niveau : 20 %">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/csharp/csharp-original.svg" alt="" width="46" height="46">
+                    </div>
+                    <span>C#</span>
+                </li>
+            </ul>
+        </div>
+        <div class="skill-group">
+            <h3>Outils</h3>
+            <ul class="skill-list">
+                <li class="skill">
+                    <div class="skill-ring" style="--level: 60" title="Niveau : 60 %">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/git/git-original.svg" alt="" width="46" height="46">
+                    </div>
+                    <span>Git</span>
+                </li>
+                <li class="skill">
+                    <div class="skill-ring" style="--level: 60" title="Niveau : 60 %">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/github/github-original.svg" alt="" width="46" height="46">
+                    </div>
+                    <span>GitHub</span>
+                </li>
+                <li class="skill">
+                    <div class="skill-ring" style="--level: 90" title="Niveau : 90 %">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/vscode/vscode-original.svg" alt="" width="46" height="46">
+                    </div>
+                    <span>VS Code</span>
+                </li>
+                <li class="skill">
+                    <div class="skill-ring" style="--level: 20" title="Niveau : 20 %">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/bootstrap/bootstrap-original.svg" alt="" width="46" height="46">
+                    </div>
+                    <span>Bootstrap</span>
+                </li>
+                <li class="skill">
+                    <div class="skill-ring" style="--level: 80" title="Niveau : 80 %">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/visualstudio/visualstudio-original.svg" alt="" width="46" height="46">
+                    </div>
+                    <span>Visual Studio</span>
+                </li>
+            </ul>
         </div>
     </section>
 
      <!-- Certifications -->
 <section id="certifications">
-    <h2>Certifications</h2>
+    <h2>Certifications </h2>
     <div class="certifications-grid">
+       
         <div class="certification-card">
-            <div class="certification-icon"></div>
+            <a class="certification-image" href="../images/python.png" target="_blank">
+                <div class="photo" data-file="certif-claude-code-101.jpg"><img src="../images/python.png" alt="Certificat Claude Code 101" onerror="this.remove()"></div>
+            </a>
             <div class="certification-content">
-                <h3>Developpeur Full Stack</h3>
-                <p class="certification-organisme">Udemy</p>
-                <p class="certification-date">En cours</p>
-                <p class="certification-description">Formation complète sur le développement full stack.</p>
-                <a href="#" class="certification-link" target="_blank">Voir la certification →</a>
-            </div>
-        </div>
-
-        <div class="certification-card">
-            <div class="certification-icon"></div>
-            <div class="certification-content">
-                <h3>Certification à venir</h3>
-                <p class="certification-organisme">Organisme</p>
-                <p class="certification-date">En cours</p>
-                <p class="certification-description">Certification en préparation.</p>
-                <a href="#" class="certification-link" target="_blank">Voir la certification →</a>
+                <h3>Python pour les débutants</h3>
+                <p class="certification-organisme">Kaggle</p>
+                <p class="certification-date">décembre 2026</p>
+                <p class="certification-description">Une formation pour apprendre les bases de la programmation en Python.</p>
+                <a href="../images/python.png" class="certification-link" target="_blank">Voir la certification</a>
             </div>
         </div>
 
          <div class="certification-card">
-            <div class="certification-icon"></div>
+            <a class="certification-image" href="../images/certif claude 101.pdf" target="_blank">
+                <div class="photo" data-file="certif-claude-101.png"><img src="../images/certif-claude-101.png" alt="Certificat Claude 101" onerror="this.remove()"></div>
+            </a>
             <div class="certification-content">
-                <h3>Nom de la certification</h3>
-                <p class="certification-organisme">Organisme émetteur</p>
-                <p class="certification-date">Date d'obtention</p>
-                <p class="certification-description">Description courte de la certification et des compétences validées.</p>
-                <a href="#" class="certification-link" target="_blank">Voir la certification →</a>
+                <h3>Claude 101</h3>
+                <p class="certification-organisme">Anthropic</p>
+                <p class="certification-date">Mai 2026</p>
+                <p class="certification-description">Une formation pour mieux utiliser Claude.</p>
+                <a href="../images/certif claude 101.pdf" class="certification-link" target="_blank">Voir la certification</a>
             </div>
         </div>
 
-
     </div>
+
+     <a href="https://canva.link/g2f1db3o20modwi" class="ghost-button" target="_blank">regarder ma présentation EF3</a>
+
 </section>
 
     <!-- Projets -->
     <section id="projets">
         <h2>Projets concrets</h2>
         <div class="projects-grid">
-            <div class="project-card">
-                <div class="project-image"></div>
+            <article class="project-card">
+                <div class="photo" data-file="projet-sav.png"><img src="../images/projet-sav.png" alt="Aperçu de l'application SAV" onerror="this.remove()"></div>
                 <div class="project-content">
-                    <h3>Site E-commerce</h3>
-                    <p>Developpement d'un site e-commerce complet avec gestion des produits, panier d'achat et système de paiement sécurisé.</p>
-                    <div class="project-links">
-                        <a href="https://github.com/olgadaheu254-bot/ecommerce" class="project-link" target="_blank">Dépôt GitHub</a>
-                    </div>
-                    <div class="project-tags">
-                        <span class="tag">HTML</span>
-                        <span class="tag">CSS</span>
-                        <span class="tag">JavaScript</span>
-                        <span class="tag">PHP</span>
-                        <span class="tag">Bootstrap</span>
-                        
-                    </div>
+                    <h3>Application SAV</h3>
+                    <p>Application de service après-vente, en cours de développement.</p>
+                    <div class="project-tags"><span class="tag">C#</span><span class="tag">SQLite</span></div>
+                    <a href="https://github.com/olgadaheu254-bot/SavApp.git" class="project-link" target="_blank">Dépôt GitHub</a>
                 </div>
-            </div>
-            <div class="project-card">
-                <div class="project-image"></div>
+            </article>
+            <article class="project-card">
+                <div class="photo" data-file="projet-ecommerce.png"><img src="../images/projet-ecommerce.png" alt="Aperçu du projet Site e-commerce" onerror="this.remove()"></div>
+                 <!-- Démo : videos/ecommerce.mp4 (le bouton s'affiche dès que la vidéo est là) -->
+                    <video src="../videos/ecommerce.mp4" preload="metadata" hidden onloadedmetadata="this.nextElementSibling.hidden = false"></video>
+                    <button type="button" class="play demo-button" data-game="videos/ecommerce.mp4" data-title="Démo du site e-commerce" data-height="440" hidden>Voir la démo</button>
                 <div class="project-content">
-                    <h3> jeu php</h3>
-                    <p>  formulaire d'inscription et de connexion.</p>
-                    <div class="project-links">
-                        
-                        <a href="https://github.com/olgadaheu254-bot/STARTING_FILES-GAMECARD-master" class="project-link"> GitHub</a>
-                    </div>
-                    <div class="project-tags">
-                        <span class="tag">PHP</span>
-                        <span class="tag">Bootstrap</span>
-                        <span class="tag">JavaScript</span>
-                        
-                    </div>
-            </div>
-            </div>
-            <div class="project-card">
-                <div class="project-image"></div>
-                <div class="project-content">
-                    <h3>jeu de société</h3>
-                    <p>Création des jeux mettant en valeur les mathématiques et les animations.</p>
-                    <div class="project-links">
-                        <a href="https://github.com/olgadaheu254-bot/jeu-de-societe" class="project-link" target="_blank">Dépôt GitHub</a>
-                    </div>
-                    <div class="project-tags">
-                        <span class="tag">HTML</span>
-                        <span class="tag">CSS</span>
-                        <span class="tag">JavaScript</span>
+                    <h3>Site e-commerce</h3>
+                    <p>Développement d'un site e-commerce complet avec gestion des produits, panier d'achat et système de paiement sécurisé.</p>
+                    <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">Bootstrap</span></div>
+                    <a href="https://github.com/olgadaheu254-bot/ecommerce" class="project-link" target="_blank">Dépôt GitHub</a>
                 </div>
-            </div>
-            </div>
-            <div class="project-card">
-                <div class="project-image"></div>
+            </article>
+            <!-- Jeu PHP : à réafficher quand il sera fini (supprimer cette ligne et la flèche de fin)
+            <article class="project-card">
+                <div class="photo" data-file="projet-php.jpg"><img src="../images/projet-php.jpg" alt="Aperçu du projet Jeu PHP" onerror="this.remove()"></div>
                 <div class="project-content">
-                    <h3>jeu java</h3>
-                    <p>animations et style.</p>
-                    <div class="project-links">
-                        <a href="https://github.com/olgadaheu254-bot/jeu-java" class="project-link" target="_blank">Dépôt GitHub</a>
-                    </div>
-                    <div class="project-tags">
-                        <span class="tag">HTML</span>
-                        <span class="tag">CSS</span>
-                        <span class="tag">JavaScript</span>
+                    <h3>Jeu PHP</h3>
+                    <p>Formulaire d'inscription et de connexion.</p>
+                    <div class="project-tags"><span class="tag">PHP</span><span class="tag">Bootstrap</span><span class="tag">JavaScript</span></div>
+                    <a href="https://github.com/olgadaheu254-bot/STARTING_FILES-GAMECARD-master" class="project-link" target="_blank">Dépôt GitHub</a>
                 </div>
-            </div>
-            </div>
-            <div class="project-card">
-                <div class="project-image"></div>
+            </article>
+            -->
+            <article class="project-card">
+                <!-- Jeu jouable : data-game = page d'accueil du jeu -->
+                <button type="button" class="play" data-game="jeux/societe/home.html" data-title="Jeu de société">
+                    <div class="photo" data-file="projet-societe.png"><img src="../images/projet-societe.png" alt="Aperçu du projet Jeu de société" onerror="this.remove()"></div>
+                    <span class="play-label">Jouer</span>
+                </button>
                 <div class="project-content">
-                    <h3>jeu de morthy</h3>
-                    <p>reuissir à toucher la cible avant quelle ne disparaisse selon la difficulté du niveau.</p>
-                    <div class="project-links">
-                        <a href="https://github.com/olgadaheu254-bot/jQUERY_PROJECT_STARTING_FILES-master" class="project-link" target="_blank">Dépôt GitHub</a>
-                    </div>
-                    <div class="project-tags">
-                        <span class="tag">HTML</span>
-                        <span class="tag">CSS</span>
-                        <span class="tag">JavaScript</span>
+                    <h3>Jeu de société</h3>
+                    <p>Des jeux qui mettent en valeur les mathématiques et les animations.</p>
+                    <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+                    <a href="https://github.com/olgadaheu254-bot/jeu-de-societe" class="project-link" target="_blank">Dépôt GitHub</a>
                 </div>
-            </div>
-            </div>
-            <div class="project-card">
-                <div class="project-image"></div>
+            </article>
+            
+            <article class="project-card">
+                <button type="button" class="play" data-game="jeux/morty/index.html" data-title="Jeu de Morthy" data-height="800">
+                    <div class="photo" data-file="projet-morthy.png"><img src="../images/projet-morthy.png" alt="Aperçu du projet Jeu de Morthy" onerror="this.remove()"></div>
+                    <span class="play-label">Jouer</span>
+                </button>
                 <div class="project-content">
-                    <h3>jeu jquery</h3>
-                    <p>Création d'un jeu utilisant la bibliothèque jQuery pour les animations et interactions.</p>
-                    <div class="project-links">
-                        <a href="https://github.com/olgadaheu254-bot/jquery-projet" class="project-link" target="_blank">Dépôt GitHub</a>
-                    </div>
-                    <div class="project-tags">
-                        <span class="tag">HTML</span>
-                        <span class="tag">CSS</span>
-                        <span class="tag">JavaScript</span>
+                    <h3>Jeu de Morthy</h3>
+                    <p>Réussir à toucher la cible avant qu'elle ne disparaisse, selon la difficulté du niveau.</p>
+                    <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+                    <a href="https://github.com/olgadaheu254-bot/jQUERY_PROJECT_STARTING_FILES-master" class="project-link" target="_blank">Dépôt GitHub</a>
                 </div>
-            </div>
+            </article>
+            <article class="project-card">
+                <button type="button" class="play" data-game="jeux/musique/index.html" data-title="Musique Magique">
+                    <div class="photo" data-file="projet-jquery.png"><img src="../images/projet-jquery.png" alt="Aperçu du projet Musique Magique" onerror="this.remove()"></div>
+                    <span class="play-label">Jouer</span>
+                </button>
+                <div class="project-content">
+                    <h3>Musique Magique</h3>
+                    <p>Clique sur un artiste ou tape son nom pour jouer son extrait. Une application musicale animée avec jQuery.</p>
+                    <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">jQuery</span></div>
+                    <a href="https://github.com/olgadaheu254-bot/jQUERY_PROJECT_STARTING_FILES-master" class="project-link" target="_blank">Dépôt GitHub</a>
+                </div>
+            </article>
+            <article class="project-card">
+                <button type="button" class="play" data-game="jeux/rythme/forma.html" data-title="Boîte à rythmes">
+                    <div class="photo" data-file="projet-rythme.png"><img src="../images/projet-rythme.png" alt="Aperçu du projet Boîte à rythmes" onerror="this.remove()"></div>
+                    <span class="play-label">Jouer</span>
+                </button>
+                <div class="project-content">
+                    <h3>Boîte à rythmes</h3>
+                    <p>Les touches A, Z, E et R jouent des percussions et changent la couleur du fond.</p>
+                    <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+                    <a href="https://github.com/olgadaheu254-bot/jquery-projet" class="project-link" target="_blank">Dépôt GitHub</a>
+                </div>
+            </article>
         </div>
     </section>
 
@@ -244,36 +332,19 @@
             intrusions réseau, appareils médicaux compromis. Un sujet à la croisée de la technique, de l'éthique
             et de la réglementation, avec des incidents réels en France de plus en plus fréquents.
             Je suis cette actualité via des <strong>alertes Google</strong> configurées sur des mots-clés ciblés,
-            dont voici quelques exemples d'alertes reçues dans ma boîte mail.
+            dont voici quelques exemples reçus dans ma boîte mail.
         </div>
 
-        <p class="veille-section-label"> Alertes reçues — preuves de veille active</p>
+        <h3 class="veille-section-label">Les alertes que j'ai reçues</h3>
 
         <div class="veille-screenshots">
-
-            <div class="screenshot-placeholder">
-                <span class="placeholder-icon">📸</span>
-                <span>Screenshot alerte 1<br><em>date visible</em></span>
-            </div>
-
-            <div class="screenshot-placeholder">
-                <span class="placeholder-icon">📸</span>
-                <span>Screenshot alerte 2<br><em>date visible</em></span>
-            </div>
-
-            <div class="screenshot-placeholder">
-                <span class="placeholder-icon">📸</span>
-                <span>Screenshot alerte 3<br><em>date visible</em></span>
-            </div>
-
-            <div class="screenshot-placeholder">
-                <span class="placeholder-icon">📸</span>
-                <span>Screenshot alerte 4<br><em>date visible</em></span>
-            </div>
-            <div class="about">
-                <a href="https://www.google.fr/alerts" class="cta-button" target="_blank">Voir mes alertes Google</a>
-            </div>
+            <a class="shot" href="../images/1.png" target="_blank">
+                <div class="photo" data-file="1.png"><img src="../images/1.png" alt="Capture de l'alerte Google 1" onerror="this.remove()"></div>
+                <span>Alerte 1, le 18/05/2026</span>
+            </a>
+          
         </div>
+        <a href="https://www.google.fr/alerts" class="ghost-button" target="_blank">Ouvrir Google Alertes</a>
     </div>
 </section>
     <!-- Contact -->
@@ -282,33 +353,31 @@
         <div class="contact-content">
             <div class="contact-info">
                 <div class="contact-item">
-                    <span class="contact-icon"></span>
                     <div>
                         <strong>Email</strong>
                         <p><a href="mailto:olgadaheu254@gmail.com">olgadaheu254@gmail.com</a></p>
                     </div>
                 </div>
                 <div class="contact-item">
-                    <span class="contact-icon"></span>
                     <div>
                         <strong>LinkedIn</strong>
                         <p><a href="https://linkedin.com/in/Olga Daheu" target="_blank">linkedin.com/in/Olga Daheu</a></p>
                     </div>
                 </div>
                 <div class="contact-item">
-                    <span class="contact-icon"></span>
                     <div>
                         <strong>GitHub</strong>
                         <p><a href="https://github.com/olgadaheu254-bot" target="_blank">github.com/olgadaheu254-bot</a></p>
                     </div>
                 </div>
-                <div class="contact-item">
-                    <a href="../images/cvpro.pdf" class="cta-button" style="text-align: center; width: 100%;">
-                         Télécharger mon CV
+                <div class="contact-cv">
+                    <a href="../images/cvpro.pdf" class="cta-button">
+                        <a href="../images/cvpro1.pdf" class="cta-button"></a>
+                         Télécharger mes CV
                     </a>
                 </div>
             </div>
-            <form class="contact-form" id="contactForm">
+            <form class="contact-form" id="contactForm" novalidate>
                 <div class="form-group">
                     <label for="name">Nom *</label>
                     <input type="text" id="name" name="name" placeholder="Votre nom" required>
@@ -324,15 +393,25 @@
                     <textarea id="message" name="message" placeholder="Votre message..." required></textarea>
                     <span class="error" id="messageError"></span>
                 </div>
-                <button type="submit" class="cta-button">Envoyer</button>
+                <button type="submit" class="cta-button">Envoyer par e-mail</button>
                 <div id="successMessage" class="success-message" style="display: none;">
-                    Message envoyé avec succès ! Je vous répondrai dans les plus brefs délais.
+                    Votre messagerie va s'ouvrir : il ne reste qu'à envoyer le message.
                 </div>
             </form>
         </div>
     </section>
 
+    <button type="button" id="scrollTop" class="scroll-top" aria-label="Revenir en haut">↑</button>
+
+    <!-- Fenêtre de jeu, commune à tous les jeux -->
+    <dialog id="gameWindow" aria-labelledby="gameTitle">
+        <div class="game-bar">
+            <h3 id="gameTitle"></h3>
+            <button type="button" id="gameClose" class="ghost-button">Fermer</button>
+        </div>
+        <div class="game-screen"><iframe id="gameFrame" title="Jeu"></iframe></div>
+    </dialog>
+
     <script src="index.js"></script>
 </body> 
 </html>
-    
