@@ -1,289 +1,1083 @@
-* { box-sizing: border-box; margin: 0; padding: 0; }
+/* ==================================================================
+   STYLE.CSS : l'apparence de ton portfolio
 
+   Comment lire ce fichier :
+   - Un bloc comme  .nom { ... }  décrit l'apparence des éléments du HTML
+     qui ont  class="nom"  (le point . = une classe).
+   - #nom = l'élément qui a  id="nom"  (le dièse # = un id).
+   - Un nom seul (nav, body, h2...) = toutes les balises de ce type.
+   - Chaque ligne  propriété: valeur;  est expliquée à droite, dans un commentaire.
+   - Les commentaires n'ont AUCUN effet : tu peux les garder ou les effacer.
+   ================================================================== */
+/* ==============================================================
+   RÉGLAGES DE BASE POUR TOUTE LA PAGE
+   ============================================================== */
+/* S'applique à TOUS les éléments : on enlève les marges par défaut du navigateur. */
+* {
+    box-sizing: border-box; /* la largeur/hauteur incluent le padding et la bordure (plus simple pour calculer) */
+    margin: 0; /* espace À L'EXTÉRIEUR de l'élément */
+    padding: 0; /* espace À L'INTÉRIEUR de l'élément (entre le bord et son contenu) */
+}
+
+/* Les variables de couleurs et de polices. On les utilise ailleurs avec var(--nom). */
+/* Pour changer une couleur partout sur le site, il suffit de la modifier ici. */
 :root {
-    /* Tes couleurs */
-    --bg-dark: #0a0a0a;
-    --bg-card: #1a1a1a;
-    --accent-primary: #00d4ff;
-    --accent-secondary: #b84fff;
-    --accent-tertiary: #ff6b9d;
-    --text-primary: #ffffff;
-    --text-secondary: #a0a0a0;
-    --gradient: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-    --gradient-glam: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary), var(--accent-tertiary));
-
-    /* Polices : élégante pour les titres, nette pour le texte */
-    --font-title: 'Bodoni Moda', Didot, 'Bodoni 72', Georgia, serif;
-    --font-text: 'Manrope', 'Segoe UI', sans-serif;
+    --bg-dark: #0a0a0a; /* fond noir de la page */
+    --bg-card: #1a1a1a; /* gris foncé des cartes */
+    --accent-primary: #00d4ff; /* bleu */
+    --accent-secondary: #b84fff; /* violet */
+    --accent-tertiary: #ff6b9d; /* rose */
+    --text-primary: #ffffff; /* texte blanc */
+    --text-secondary: #a0a0a0; /* texte gris */
+    --gradient: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); /* dégradé bleu vers violet */
+    --gradient-glam: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary), var(--accent-tertiary)); /* dégradé bleu, violet, rose */
+    --font-title: 'Bodoni Moda', Didot, 'Bodoni 72', Georgia, serif; /* police des titres */
+    --font-text: 'Manrope', 'Segoe UI', sans-serif; /* police du texte */
 }
 
+/* Le corps de la page : police, fond sombre, texte blanc. */
 body {
-    font-family: var(--font-text);
-    background: var(--bg-dark);
-    color: var(--text-primary);
-    line-height: 1.65;
-    overflow-x: hidden;
+    font-family: var(--font-text); /* police utilisée */
+    background: var(--bg-dark); /* fond (couleur ou dégradé) */
+    color: var(--text-primary); /* couleur du texte */
+    line-height: 1.65; /* hauteur d'une ligne de texte (espace entre les lignes) */
+    overflow-x: hidden; /* empêche le défilement horizontal de la page */
 }
 
-a:focus-visible, button:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 3px; }
+/* Contour blanc quand on navigue au clavier (accessibilité). */
+a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--text-primary); /* contour (utilisé pour montrer le focus clavier) */
+    outline-offset: 3px; /* distance entre l'élément et son contour */
+}
 
-/* Navigation */
+/* ==============================================================
+   NAVIGATION (BARRE DU HAUT)
+   ============================================================== */
+/* La barre du haut, fixée à l'écran, avec le dégradé de tes couleurs. */
 nav {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), var(--accent-tertiary));
-    z-index: 1000;
-    padding: .7rem 1rem;
+    position: fixed; /* reste collé à l'écran même quand on défile */
+    top: 0; /* distance par rapport au haut */
+    width: 100%; /* largeur */
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), var(--accent-tertiary)); /* fond (couleur ou dégradé) */
+    z-index: 1000; /* ordre d'empilement (plus le nombre est grand, plus l'élément est au-dessus) */
+    padding: .7rem 1rem; /* espace À L'INTÉRIEUR de l'élément (entre le bord et son contenu) */
 }
-nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem .6rem; list-style: none; }
+
+/* La liste des liens, mise en ligne et centrée. */
+nav ul {
+    display: flex; /* affichage en ligne souple (flex) */
+    flex-wrap: wrap; /* passe à la ligne si ça ne rentre pas */
+    justify-content: center; /* éléments centrés horizontalement */
+    gap: .25rem .6rem; /* espace entre les éléments d'une grille ou d'un flex */
+    list-style: none; /* supprime les puces */
+}
+
+/* Chaque lien du menu : texte foncé, forme de pilule. */
 nav a {
-    display: block;
-    color: var(--bg-dark);
-    text-decoration: none;
-    font-weight: 600;
-    font-size: .95rem;
-    padding: .25rem .85rem;
-    border-radius: 50px;
-    transition: background .2s, color .2s;
+    display: block; /* occupe toute la largeur disponible */
+    color: var(--bg-dark); /* couleur du texte */
+    text-decoration: none; /* supprime le soulignement */
+    font-weight: 600; /* épaisseur du texte (400 normal, 700 gras) */
+    font-size: .95rem; /* taille du texte */
+    padding: .25rem .85rem; /* espace À L'INTÉRIEUR de l'élément (entre le bord et son contenu) */
+    border-radius: 50px; /* arrondi des coins */
+    transition: background .2s, color .2s; /* animation douce quand une valeur change (survol, etc.) */
 }
-nav a:hover, nav a.active { background: var(--bg-dark); color: var(--text-primary); }
 
-/* Sections */
-section { max-width: 1140px; margin: 0 auto; padding: 6.5rem 2rem 2rem; }
+/* Au survol, ou pour la section affichée (classe 'active' ajoutée par index.js) : fond noir et texte blanc. */
+nav a:hover, nav a.active {
+    background: var(--bg-dark); /* fond (couleur ou dégradé) */
+    color: var(--text-primary); /* couleur du texte */
+}
 
-h1, h2, h3 { font-family: var(--font-title); font-weight: 500; line-height: 1.15; }
+/* ==============================================================
+   SECTIONS (STRUCTURE GÉNÉRALE)
+   ============================================================== */
+/* Chaque section a une largeur maximale, est centrée, et laisse de la place en haut pour la barre du menu. */
+section {
+    max-width: 1140px; /* largeur maximale */
+    margin: 0 auto; /* espace À L'EXTÉRIEUR de l'élément */
+    padding: 6.5rem 2rem 2rem; /* espace À L'INTÉRIEUR de l'élément (entre le bord et son contenu) */
+}
 
+/* Tous les titres utilisent la police élégante des titres. */
+h1, h2, h3 {
+    font-family: var(--font-title); /* police utilisée */
+    font-weight: 500; /* épaisseur du texte (400 normal, 700 gras) */
+    line-height: 1.15; /* hauteur d'une ligne de texte (espace entre les lignes) */
+}
+
+/* Les titres de section : grands, en italique, avec une ligne à droite (voir h2::after). */
 h2 {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    font-size: clamp(2.1rem, 5vw, 3.2rem);
-    font-style: italic;
-    margin-bottom: 3rem;
+    display: flex; /* affichage en ligne souple (flex) */
+    align-items: center; /* éléments centrés verticalement */
+    gap: 1.5rem; /* espace entre les éléments d'une grille ou d'un flex */
+    font-size: clamp(2.1rem, 5vw, 3.2rem); /* taille du texte */
+    font-style: italic; /* texte en italique */
+    margin-bottom: 3rem; /* espace sous l'élément */
 }
+
+/* La fine ligne dégradée qui prolonge chaque titre h2 vers la droite. */
 h2::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, var(--accent-secondary), var(--accent-tertiary), transparent);
+    content: ''; /* texte ou élément généré par le CSS */
+    flex: 1; /* l'élément prend tout l'espace restant dans la ligne */
+    height: 1px; /* hauteur */
+    background: linear-gradient(90deg, var(--accent-secondary), var(--accent-tertiary), transparent); /* fond (couleur ou dégradé) */
 }
 
-/* Photos : si le fichier manque, son nom s'affiche à la place */
+/* ==============================================================
+   PHOTOS
+   ============================================================== */
+/* Cadre de toutes les photos. Le fond dégradé s'affiche seulement si l'image est absente. */
 .photo {
-    position: relative;
-    overflow: hidden;
-    background:
-        radial-gradient(circle at 20% 15%, rgba(0, 212, 255, .55), transparent 55%),
-        radial-gradient(circle at 85% 80%, rgba(255, 107, 157, .55), transparent 55%),
-        linear-gradient(160deg, var(--bg-card), rgba(184, 79, 255, .55));
+    position: relative; /* positionné par rapport à sa place normale */
+    overflow: hidden; /* cache ce qui dépasse */
+    background: radial-gradient(circle at 20% 15%, rgba(0, 212, 255, .55), transparent 55%), radial-gradient(circle at 85% 80%, rgba(255, 107, 157, .55), transparent 55%), linear-gradient(160deg, var(--bg-card), rgba(184, 79, 255, .55)); /* fond (couleur ou dégradé) */
 }
+
+/* Si l'image manque, le nom du fichier (attribut data-file du HTML) s'affiche au centre. */
 .photo::before {
-    content: attr(data-file);
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    font-size: .85rem;
-    color: var(--text-primary);
+    content: attr(data-file); /* texte ou élément généré par le CSS */
+    position: absolute; /* positionné par rapport à son parent */
+    inset: 0; /* distance sur les 4 côtés à la fois (haut, droite, bas, gauche) */
+    display: grid; /* affichage en grille (colonnes) */
+    place-items: center; /* centre le contenu dans sa case (horizontal et vertical) */
+    font-size: .85rem; /* taille du texte */
+    color: var(--text-primary); /* couleur du texte */
 }
-.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-/* Accueil */
+/* L'image recouvre tout le cadre. */
+.photo img {
+    position: absolute; /* positionné par rapport à son parent */
+    inset: 0; /* distance sur les 4 côtés à la fois (haut, droite, bas, gauche) */
+    width: 100%; /* largeur */
+    height: 100%; /* hauteur */
+    object-fit: cover; /* l'image remplit la boîte en étant recadrée si besoin */
+}
+
+/* ==============================================================
+   ACCUEIL (HAUT DE PAGE)
+   ============================================================== */
+/* L'accueil : texte à gauche, portrait à droite, sur toute la hauteur de l'écran. */
 #accueil {
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1.3fr .8fr;
-    gap: 4rem;
-    align-items: center;
+    min-height: 100vh; /* hauteur minimale */
+    display: grid; /* affichage en grille (colonnes) */
+    grid-template-columns: 1.3fr .8fr; /* définit les colonnes de la grille */
+    gap: 4rem; /* espace entre les éléments d'une grille ou d'un flex */
+    align-items: center; /* éléments centrés verticalement */
 }
-h1 { font-size: clamp(2.4rem, 5.6vw, 4.6rem); margin-bottom: 1.25rem; }
+
+/* Ton nom en très grand (la taille s'adapte à l'écran grâce à clamp). */
+h1 {
+    font-size: clamp(2.4rem, 5.6vw, 4.6rem); /* taille du texte */
+    margin-bottom: 1.25rem; /* espace sous l'élément */
+}
+
+/* Le nom et le « Bonjour, moi c'est Olga » : texte en dégradé de couleurs. */
 h1, .about-hello {
-    background: var(--gradient-glam);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    background: var(--gradient-glam); /* fond (couleur ou dégradé) */
+    -webkit-background-clip: text; /* idem, version pour Chrome/Safari */
+    background-clip: text; /* limite le fond à la forme du texte */
+    -webkit-text-fill-color: transparent; /* rend le texte transparent pour laisser voir le dégradé derrière */
 }
-.hero-subtitle { font-size: 1.25rem; color: var(--text-secondary); margin-bottom: 2.25rem; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
 
-/* Portrait en forme d'arche */
-.portrait { aspect-ratio: 3 / 4; width: 100%; max-width: 360px; justify-self: center; border-radius: 50% 50% 18px 18px / 37.5% 37.5% 18px 18px; }
-#accueil .portrait { box-shadow: 14px -14px 0 -13px var(--accent-tertiary), 0 0 0 1px var(--accent-secondary), 0 0 80px rgba(184, 79, 255, .35); }
+/* La ligne « Développeuse Web, BTS SIO SLAM ». */
+.hero-subtitle {
+    font-size: 1.25rem; /* taille du texte */
+    color: var(--text-secondary); /* couleur du texte */
+    margin-bottom: 2.25rem; /* espace sous l'élément */
+}
 
-/* Boutons */
+/* Les deux boutons de l'accueil, côte à côte. */
+.hero-actions {
+    display: flex; /* affichage en ligne souple (flex) */
+    flex-wrap: wrap; /* passe à la ligne si ça ne rentre pas */
+    gap: 1rem; /* espace entre les éléments d'une grille ou d'un flex */
+}
+
+/* La photo de profil en forme d'arche (haut arrondi). */
+.portrait {
+    aspect-ratio: 3 / 4; /* proportion largeur / hauteur */
+    width: 100%; /* largeur */
+    max-width: 360px; /* largeur maximale */
+    justify-self: center; /* alignement horizontal de cet élément dans sa case de grille */
+    border-radius: 50% 50% 18px 18px / 37.5% 37.5% 18px 18px; /* arrondi des coins */
+}
+
+/* Halo violet et petit détail rose autour du portrait de l'accueil. */
+#accueil .portrait {
+    box-shadow: 14px -14px 0 -13px var(--accent-tertiary), 0 0 0 1px var(--accent-secondary), 0 0 80px rgba(184, 79, 255, .35); /* ombre / halo autour de l'élément */
+}
+
+/* ==============================================================
+   BOUTONS
+   ============================================================== */
+/* Réglages communs aux deux types de boutons. */
 .cta-button, .ghost-button {
-    display: inline-block;
-    font: 700 1rem var(--font-text);
-    padding: .9rem 1.8rem;
-    border-radius: 50px;
-    text-decoration: none;
-    cursor: pointer;
-    transition: box-shadow .25s, background .25s;
+    display: inline-block; /* reste dans la ligne mais accepte marges et tailles */
+    font: 700 1rem var(--font-text); /* raccourci : style, graisse, taille et police en une ligne */
+    padding: .9rem 1.8rem; /* espace À L'INTÉRIEUR de l'élément (entre le bord et son contenu) */
+    border-radius: 50px; /* arrondi des coins */
+    text-decoration: none; /* supprime le soulignement */
+    cursor: pointer; /* curseur en forme de main (cliquable) */
+    transition: box-shadow .25s, background .25s; /* animation douce quand une valeur change (survol, etc.) */
 }
-.cta-button { background: var(--gradient-glam); color: var(--bg-dark); border: 0; }
-.cta-button:hover { box-shadow: 0 0 32px rgba(184, 79, 255, .6); }
-.ghost-button { border: 1px solid var(--accent-secondary); color: var(--text-primary); }
-.ghost-button:hover { background: rgba(184, 79, 255, .18); }
 
-/* À propos + monogramme */
-.about-content { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: center; }
-.about-text { font-size: 1.08rem; color: var(--text-secondary); }
-.about-text p { margin-bottom: 1rem; max-width: 55ch; }
-.about-text .about-hello { font: italic 500 1.9rem var(--font-title); }
-.monogram { width: 100%; max-width: 400px; justify-self: center; filter: drop-shadow(0 0 28px rgba(184, 79, 255, .4)); }
-.orbit { transform-origin: 200px 200px; animation: spin 50s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
+/* Bouton plein, rempli du dégradé. */
+.cta-button {
+    background: var(--gradient-glam); /* fond (couleur ou dégradé) */
+    color: var(--bg-dark); /* couleur du texte */
+    border: 0; /* bordure (épaisseur, style, couleur) */
+}
 
-/* Compétences : logos entourés d'un anneau de niveau */
-.skill-group { display: grid; grid-template-columns: 180px 1fr; gap: 1.5rem; align-items: center; padding: 1.75rem 0; border-top: 1px solid var(--bg-card); }
-.skill-group h3 { color: var(--accent-primary); font-size: 1.6rem; font-style: italic; }
-.skill-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem .75rem; list-style: none; }
-.skill { display: flex; flex-direction: column; align-items: center; gap: .7rem; font-weight: 600; font-size: .92rem; text-align: center; }
+/* Halo violet quand la souris passe dessus. */
+.cta-button:hover {
+    box-shadow: 0 0 32px rgba(184, 79, 255, .6); /* ombre / halo autour de l'élément */
+}
+
+/* Bouton « fantôme » : seulement une bordure violette. */
+.ghost-button {
+    border: 1px solid var(--accent-secondary); /* bordure (épaisseur, style, couleur) */
+    color: var(--text-primary); /* couleur du texte */
+}
+
+/* Léger fond violet au survol. */
+.ghost-button:hover {
+    background: rgba(184, 79, 255, .18); /* fond (couleur ou dégradé) */
+}
+
+/* ==============================================================
+   À PROPOS DE MOI + MONOGRAMME OD
+   ============================================================== */
+/* Deux colonnes : texte à gauche, monogramme à droite. */
+.about-content {
+    display: grid; /* affichage en grille (colonnes) */
+    grid-template-columns: 1.1fr .9fr; /* définit les colonnes de la grille */
+    gap: 3rem; /* espace entre les éléments d'une grille ou d'un flex */
+    align-items: center; /* éléments centrés verticalement */
+}
+
+/* Le texte de présentation, en gris clair. */
+.about-text {
+    font-size: 1.08rem; /* taille du texte */
+    color: var(--text-secondary); /* couleur du texte */
+}
+
+/* Les paragraphes : espace en dessous, lignes pas trop longues. */
+.about-text p {
+    margin-bottom: 1rem; /* espace sous l'élément */
+    max-width: 55ch; /* largeur maximale */
+}
+
+/* La phrase « Bonjour, moi c'est Olga » en grand, italique. */
+.about-text .about-hello {
+    font: italic 500 1.9rem var(--font-title); /* raccourci : style, graisse, taille et police en une ligne */
+}
+
+/* Le dessin SVG OD : taille maximale et halo violet. */
+.monogram {
+    width: 100%; /* largeur */
+    max-width: 400px; /* largeur maximale */
+    justify-self: center; /* alignement horizontal de cet élément dans sa case de grille */
+    filter: drop-shadow(0 0 28px rgba(184, 79, 255, .4)); /* effet visuel appliqué à l'élément */
+}
+
+/* Les cercles autour du monogramme tournent lentement (animation « spin »). */
+.orbit {
+    transform-origin: 200px 200px; /* point autour duquel se fait la transformation */
+    animation: spin 50s linear infinite; /* animation (nom, durée, courbe, répétition) */
+}
+
+/* Définition de l'animation « spin » : un tour complet de 360 degrés. */
+@keyframes spin {
+    to {
+        transform: rotate(360deg); /* déplacement, zoom ou rotation */
+    }
+
+}
+
+/* ==============================================================
+   COMPÉTENCES
+   ============================================================== */
+/* Un groupe (Frontend, Backend, Outils) : titre à gauche, logos à droite. */
+.skill-group {
+    display: grid; /* affichage en grille (colonnes) */
+    grid-template-columns: 180px 1fr; /* définit les colonnes de la grille */
+    gap: 1.5rem; /* espace entre les éléments d'une grille ou d'un flex */
+    align-items: center; /* éléments centrés verticalement */
+    padding: 1.75rem 0; /* espace À L'INTÉRIEUR de l'élément (entre le bord et son contenu) */
+    border-top: 1px solid var(--bg-card); /* bordure en haut */
+}
+
+/* Le titre du groupe, en bleu. */
+.skill-group h3 {
+    color: var(--accent-primary); /* couleur du texte */
+    font-size: 1.6rem; /* taille du texte */
+    font-style: italic; /* texte en italique */
+}
+
+/* La grille des logos : 5 par ligne. */
+.skill-list {
+    display: grid; /* affichage en grille (colonnes) */
+    grid-template-columns: repeat(5, 1fr); /* définit les colonnes de la grille */
+    gap: 1.5rem .75rem; /* espace entre les éléments d'une grille ou d'un flex */
+    list-style: none; /* supprime les puces */
+}
+
+/* Un logo + son nom, l'un sous l'autre et centrés. */
+.skill {
+    display: flex; /* affichage en ligne souple (flex) */
+    flex-direction: column; /* éléments les uns sous les autres */
+    align-items: center; /* éléments centrés verticalement */
+    gap: .7rem; /* espace entre les éléments d'une grille ou d'un flex */
+    font-weight: 600; /* épaisseur du texte (400 normal, 700 gras) */
+    font-size: .92rem; /* taille du texte */
+    text-align: center; /* texte centré */
+}
+
+/* Le cercle autour du logo. Le dégradé conique se remplit selon --level (le niveau mis dans le HTML). */
 .skill-ring {
-    display: grid;
-    place-items: center;
-    width: 104px;
-    height: 104px;
-    border-radius: 50%;
-    background: conic-gradient(var(--accent-primary), var(--accent-secondary) calc(var(--level) * .5%), var(--accent-tertiary) calc(var(--level) * 1%), var(--bg-card) 0);
-    position: relative;
-    transition: transform .25s, box-shadow .25s;
+    display: grid; /* affichage en grille (colonnes) */
+    place-items: center; /* centre le contenu dans sa case (horizontal et vertical) */
+    width: 104px; /* largeur */
+    height: 104px; /* hauteur */
+    border-radius: 50%; /* arrondi des coins */
+    background: conic-gradient(var(--accent-primary), var(--accent-secondary) calc(var(--level) * .5%), var(--accent-tertiary) calc(var(--level) * 1%), var(--bg-card) 0); /* fond (couleur ou dégradé) */
+    position: relative; /* positionné par rapport à sa place normale */
+    transition: transform .25s, box-shadow .25s; /* animation douce quand une valeur change (survol, etc.) */
 }
-/* Pastille blanche pour que tous les logos restent visibles */
-.skill-ring::before { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: var(--text-primary); border: 5px solid var(--bg-dark); }
-.skill-ring img { position: relative; object-fit: contain; }
-.skill:hover .skill-ring { transform: translateY(-5px); box-shadow: 0 0 30px rgba(184, 79, 255, .55); }
 
-/* Certifications : image du certificat, nom, description */
-.certifications-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2.5rem 2rem; }
-.certification-image { display: block; margin-bottom: 1.1rem; }
-/* Format paysage ; le certificat est montré en entier, sans recadrage */
-.certification-image .photo { aspect-ratio: 7 / 5; border-radius: 14px; border: 1px solid var(--accent-secondary); transition: box-shadow .25s; }
-.certification-image .photo img { object-fit: contain; background: var(--bg-card); }
-a.certification-image:hover .photo { box-shadow: 0 0 35px rgba(184, 79, 255, .5); }
-.certification-content h3 { font-size: 1.5rem; font-style: italic; margin-bottom: .35rem; }
-.certification-organisme { color: var(--accent-tertiary); font-weight: 600; }
-.certification-date { color: var(--text-secondary); font-size: .9rem; margin-bottom: .6rem; }
-.certification-description { color: var(--text-secondary); font-size: .95rem; margin-bottom: .5rem; }
-.certification-link { color: var(--accent-primary); font-weight: 700; font-size: .95rem; text-underline-offset: 4px; }
+/* Pastille blanche derrière le logo pour que tous les logos soient visibles. */
+.skill-ring::before {
+    content: ''; /* texte ou élément généré par le CSS */
+    position: absolute; /* positionné par rapport à son parent */
+    inset: 5px; /* distance sur les 4 côtés à la fois (haut, droite, bas, gauche) */
+    border-radius: 50%; /* arrondi des coins */
+    background: var(--text-primary); /* fond (couleur ou dégradé) */
+    border: 5px solid var(--bg-dark); /* bordure (épaisseur, style, couleur) */
+}
 
-/* Projets */
-.projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem 2rem; align-items: start; padding-bottom: 2rem; }
-.project-card:nth-child(3n+2) { position: relative; top: 2rem; }
-.project-card .photo { aspect-ratio: 4 / 3; border-radius: 14px; transition: box-shadow .25s; }
-.project-card:hover .photo { box-shadow: 0 0 40px rgba(184, 79, 255, .45); }
-.project-content { padding-top: 1.1rem; }
-.project-content h3 { font-size: 1.5rem; font-style: italic; margin-bottom: .4rem; }
-.project-content p { color: var(--text-secondary); font-size: .95rem; }
-.project-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: .9rem 0; }
-.tag { border: 1px solid rgba(0, 212, 255, .4); color: var(--accent-primary); font-size: .78rem; padding: .15rem .65rem; border-radius: 50px; }
-.project-link { color: var(--accent-tertiary); font-weight: 700; font-size: .95rem; text-underline-offset: 4px; }
+/* Le logo lui-même, placé au-dessus de la pastille. */
+.skill-ring img {
+    position: relative; /* positionné par rapport à sa place normale */
+    object-fit: contain; /* l'image est vue en entier, sans recadrage */
+}
 
-/* Bouton "Jouer" sur l'image d'un projet */
-.play { display: block; width: 100%; position: relative; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-.play-label { position: absolute; right: .75rem; bottom: .75rem; padding: .45rem 1.3rem; border-radius: 50px; background: var(--gradient-glam); color: var(--bg-dark); font-weight: 700; }
+/* Au survol : le cercle monte un peu et brille. */
+.skill:hover .skill-ring {
+    transform: translateY(-5px); /* déplacement, zoom ou rotation */
+    box-shadow: 0 0 30px rgba(184, 79, 255, .55); /* ombre / halo autour de l'élément */
+}
 
-/* Fenêtre de jeu */
-#gameWindow { margin: auto; padding: 1rem; width: min(734px, 96vw); max-width: 96vw; max-height: 96vh; background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--accent-secondary); border-radius: 18px; }
-#gameWindow::backdrop { background: rgba(10, 10, 10, .85); }
-.game-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .8rem; }
-.game-bar .ghost-button { padding: .4rem 1.2rem; background: transparent; }
-.game-screen { overflow: hidden; margin: 0 auto; }
-#gameFrame { display: block; width: 700px; height: 640px; border: 0; background: var(--text-primary); transform-origin: top left; }
+/* ==============================================================
+   CERTIFICATIONS
+   ============================================================== */
+/* La grille des cartes : autant de colonnes que la largeur le permet (minimum 280 px). */
+.certifications-grid {
+    display: grid; /* affichage en grille (colonnes) */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* définit les colonnes de la grille */
+    gap: 2.5rem 2rem; /* espace entre les éléments d'une grille ou d'un flex */
+}
 
-/* Veille */
-.veille-intro { color: var(--text-secondary); max-width: 70ch; font-size: 1.05rem; margin-bottom: 2.5rem; }
-.veille-intro strong { color: var(--text-primary); }
-.veille-section-label { font-size: 1.4rem; margin-bottom: 1.25rem; }
-.veille-screenshots { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin-bottom: 2rem; }
-.shot { color: var(--text-secondary); text-decoration: none; font-size: .88rem; }
-.shot .photo { aspect-ratio: 4 / 3; border-radius: 4px; margin-bottom: .6rem; }
-.shot:hover { color: var(--accent-primary); }
+/* Le lien qui entoure l'image du certificat. */
+.certification-image {
+    display: block; /* occupe toute la largeur disponible */
+    margin-bottom: 1.1rem; /* espace sous l'élément */
+}
 
-/* Contact */
-#contact { padding-bottom: 6rem; }
-.contact-content { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
-.contact-info { display: flex; flex-direction: column; gap: 1.5rem; overflow-wrap: anywhere; }
-.contact-item { border-bottom: 1px solid var(--bg-card); padding-bottom: 1rem; }
-.contact-item strong { color: var(--accent-secondary); }
-.contact-item a { color: var(--text-primary); text-decoration: none; }
-.contact-item a:hover { color: var(--accent-primary); }
-.contact-cv { align-self: flex-start; }
-.contact-form { display: flex; flex-direction: column; gap: 1rem; }
-.form-group { display: flex; flex-direction: column; gap: .4rem; }
-.form-group label { color: var(--text-secondary); font-size: .9rem; }
+/* Cadre de l'image en format paysage, avec bordure violette (le certificat est montré en entier). */
+.certification-image .photo {
+    aspect-ratio: 7 / 5; /* proportion largeur / hauteur */
+    border-radius: 14px; /* arrondi des coins */
+    border: 1px solid var(--accent-secondary); /* bordure (épaisseur, style, couleur) */
+    transition: box-shadow .25s; /* animation douce quand une valeur change (survol, etc.) */
+}
+
+/* L'image est vue en entier, sans être recadrée. */
+.certification-image .photo img {
+    object-fit: contain; /* l'image est vue en entier, sans recadrage */
+    background: var(--bg-card); /* fond (couleur ou dégradé) */
+}
+
+/* Halo violet au survol de l'image. */
+a.certification-image:hover .photo {
+    box-shadow: 0 0 35px rgba(184, 79, 255, .5); /* ombre / halo autour de l'élément */
+}
+
+/* Le nom de la certification. */
+.certification-content h3 {
+    font-size: 1.5rem; /* taille du texte */
+    font-style: italic; /* texte en italique */
+    margin-bottom: .35rem; /* espace sous l'élément */
+}
+
+/* Le nom de l'organisme (Anthropic, Kaggle), en rose. */
+.certification-organisme {
+    color: var(--accent-tertiary); /* couleur du texte */
+    font-weight: 600; /* épaisseur du texte (400 normal, 700 gras) */
+}
+
+/* La date, en gris. */
+.certification-date {
+    color: var(--text-secondary); /* couleur du texte */
+    font-size: .9rem; /* taille du texte */
+    margin-bottom: .6rem; /* espace sous l'élément */
+}
+
+/* La description de la certification. */
+.certification-description {
+    color: var(--text-secondary); /* couleur du texte */
+    font-size: .95rem; /* taille du texte */
+    margin-bottom: .5rem; /* espace sous l'élément */
+}
+
+/* Le lien « Voir la certification ». */
+.certification-link {
+    color: var(--accent-primary); /* couleur du texte */
+    font-weight: 700; /* épaisseur du texte (400 normal, 700 gras) */
+    font-size: .95rem; /* taille du texte */
+    text-underline-offset: 4px; /* distance entre le texte et son soulignement */
+}
+
+/* ==============================================================
+   PROJETS
+   ============================================================== */
+/* La grille des projets : 3 colonnes. */
+.projects-grid {
+    display: grid; /* affichage en grille (colonnes) */
+    grid-template-columns: repeat(3, 1fr); /* définit les colonnes de la grille */
+    gap: 2.5rem 2rem; /* espace entre les éléments d'une grille ou d'un flex */
+    align-items: start; /* alignement vertical des éléments enfants */
+    padding-bottom: 2rem; /* espace intérieur en bas */
+}
+
+/* Chaque carte du milieu est décalée vers le bas pour un effet de vague. */
+.project-card:nth-child(3n+2) {
+    position: relative; /* positionné par rapport à sa place normale */
+    top: 2rem; /* distance par rapport au haut */
+}
+
+/* Image du projet au format 4/3, coins arrondis. */
+.project-card .photo {
+    aspect-ratio: 4 / 3; /* proportion largeur / hauteur */
+    border-radius: 14px; /* arrondi des coins */
+    transition: box-shadow .25s; /* animation douce quand une valeur change (survol, etc.) */
+}
+
+/* Halo violet quand la souris passe sur la carte. */
+.project-card:hover .photo {
+    box-shadow: 0 0 40px rgba(184, 79, 255, .45); /* ombre / halo autour de l'élément */
+}
+
+/* Le texte sous l'image. */
+.project-content {
+    padding-top: 1.1rem; /* espace intérieur en haut */
+}
+
+/* Le nom du projet. */
+.project-content h3 {
+    font-size: 1.5rem; /* taille du texte */
+    font-style: italic; /* texte en italique */
+    margin-bottom: .4rem; /* espace sous l'élément */
+}
+
+/* La description du projet. */
+.project-content p {
+    color: var(--text-secondary); /* couleur du texte */
+    font-size: .95rem; /* taille du texte */
+}
+
+/* La rangée de petites étiquettes (technologies). */
+.project-tags {
+    display: flex; /* affichage en ligne souple (flex) */
+    flex-wrap: wrap; /* passe à la ligne si ça ne rentre pas */
+    gap: .4rem; /* espace entre les éléments d'une grille ou d'un flex */
+    margin: .9rem 0; /* espace À L'EXTÉRIEUR de l'élément */
+}
+
+/* Une étiquette : bordure bleue arrondie. */
+.tag {
+    border: 1px solid rgba(0, 212, 255, .4); /* bordure (épaisseur, style, couleur) */
+    color: var(--accent-primary); /* couleur du texte */
+    font-size: .78rem; /* taille du texte */
+    padding: .15rem .65rem; /* espace À L'INTÉRIEUR de l'élément (entre le bord et son contenu) */
+    border-radius: 50px; /* arrondi des coins */
+}
+
+/* Le lien « Dépôt GitHub », en rose. */
+.project-link {
+    color: var(--accent-tertiary); /* couleur du texte */
+    font-weight: 700; /* épaisseur du texte (400 normal, 700 gras) */
+    font-size: .95rem; /* taille du texte */
+    text-underline-offset: 4px; /* distance entre le texte et son soulignement */
+}
+
+/* ==============================================================
+   BOUTON JOUER ET FENÊTRE DE JEU
+   ============================================================== */
+/* Le bouton qui contient l'image du projet jouable (il ressemble à une image, pas à un bouton). */
+.play {
+    display: block; /* occupe toute la largeur disponible */
+    width: 100%; /* largeur */
+    position: relative; /* positionné par rapport à sa place normale */
+    padding: 0; /* espace À L'INTÉRIEUR de l'élément (entre le bord et son contenu) */
+    border: 0; /* bordure (épaisseur, style, couleur) */
+    background: none; /* fond (couleur ou dégradé) */
+    color: inherit; /* couleur du texte */
+    font: inherit; /* raccourci : style, graisse, taille et police en une ligne */
+    cursor: pointer; /* curseur en forme de main (cliquable) */
+}
+
+/* La pastille « Jouer » en bas à droite de l'image. */
+.play-label {
+    position: absolute; /* positionné par rapport à son parent */
+    right: .75rem; /* distance par rapport à la droite */
+    bottom: .75rem; /* distance par rapport au bas */
+    padding: .45rem 1.3rem; /* espace À L'INTÉRIEUR de l'élément (entre le bord et son contenu) */
+    border-radius: 50px; /* arrondi des coins */
+    background: var(--gradient-glam); /* fond (couleur ou dégradé) */
+    color: var(--bg-dark); /* couleur du texte */
+    font-weight: 700; /* épaisseur du texte (400 normal, 700 gras) */
+}
+
+/* La fenêtre qui s'ouvre quand on clique sur Jouer. */
+#gameWindow {
+    margin: auto; /* espace À L'EXTÉRIEUR de l'élément */
+    padding: 1rem; /* espace À L'INTÉRIEUR de l'élément (entre le bord et son contenu) */
+    width: min(734px, 96vw); /* largeur */
+    max-width: 96vw; /* largeur maximale */
+    max-height: 96vh; /* hauteur maximale */
+    background: var(--bg-card); /* fond (couleur ou dégradé) */
+    color: var(--text-primary); /* couleur du texte */
+    border: 1px solid var(--accent-secondary); /* bordure (épaisseur, style, couleur) */
+    border-radius: 18px; /* arrondi des coins */
+}
+
+/* Le fond sombre derrière la fenêtre de jeu. */
+#gameWindow::backdrop {
+    background: rgba(10, 10, 10, .85); /* fond (couleur ou dégradé) */
+}
+
+/* La barre du haut de la fenêtre : titre à gauche, bouton Fermer à droite. */
+.game-bar {
+    display: flex; /* affichage en ligne souple (flex) */
+    justify-content: space-between; /* éléments écartés aux deux extrémités */
+    align-items: center; /* éléments centrés verticalement */
+    gap: 1rem; /* espace entre les éléments d'une grille ou d'un flex */
+    margin-bottom: .8rem; /* espace sous l'élément */
+}
+
+/* Le bouton Fermer, plus petit. */
+.game-bar .ghost-button {
+    padding: .4rem 1.2rem; /* espace À L'INTÉRIEUR de l'élément (entre le bord et son contenu) */
+    background: transparent; /* fond (couleur ou dégradé) */
+}
+
+/* La zone qui contient le jeu (index.js la redimensionne pour que tout rentre). */
+.game-screen {
+    overflow: hidden; /* cache ce qui dépasse */
+    margin: 0 auto; /* espace À L'EXTÉRIEUR de l'élément */
+}
+
+/* Le cadre (iframe) dans lequel le jeu s'affiche. */
+#gameFrame {
+    display: block; /* occupe toute la largeur disponible */
+    width: 700px; /* largeur */
+    height: 640px; /* hauteur */
+    border: 0; /* bordure (épaisseur, style, couleur) */
+    background: var(--text-primary); /* fond (couleur ou dégradé) */
+    transform-origin: top left; /* point autour duquel se fait la transformation */
+}
+
+/* ==============================================================
+   VEILLE TECHNOLOGIQUE
+   ============================================================== */
+/* Le texte d'introduction de la veille. */
+.veille-intro {
+    color: var(--text-secondary); /* couleur du texte */
+    max-width: 70ch; /* largeur maximale */
+    font-size: 1.05rem; /* taille du texte */
+    margin-bottom: 2.5rem; /* espace sous l'élément */
+}
+
+/* Les mots importants en blanc. */
+.veille-intro strong {
+    color: var(--text-primary); /* couleur du texte */
+}
+
+/* Le sous-titre « Les alertes que j'ai reçues ». */
+.veille-section-label {
+    font-size: 1.4rem; /* taille du texte */
+    margin-bottom: 1.25rem; /* espace sous l'élément */
+}
+
+/* La zone des captures d'écran (première définition, remplacée plus bas par la règle de la fin du fichier). */
+.veille-screenshots {
+    display: grid; /* affichage en grille (colonnes) */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* définit les colonnes de la grille */
+    gap: 1.25rem; /* espace entre les éléments d'une grille ou d'un flex */
+    margin-bottom: 2rem; /* espace sous l'élément */
+}
+
+/* Un lien vers une capture. */
+.shot {
+    color: var(--text-secondary); /* couleur du texte */
+    text-decoration: none; /* supprime le soulignement */
+    font-size: .88rem; /* taille du texte */
+}
+
+/* Le cadre de la capture. */
+.shot .photo {
+    aspect-ratio: 4 / 3; /* proportion largeur / hauteur */
+    border-radius: 4px; /* arrondi des coins */
+    margin-bottom: .6rem; /* espace sous l'élément */
+}
+
+/* Le texte devient bleu au survol. */
+.shot:hover {
+    color: var(--accent-primary); /* couleur du texte */
+}
+
+/* ==============================================================
+   CONTACT
+   ============================================================== */
+/* Un peu plus d'espace en bas de la page. */
+#contact {
+    padding-bottom: 6rem; /* espace intérieur en bas */
+}
+
+/* Deux colonnes : coordonnées à gauche, formulaire à droite. */
+.contact-content {
+    display: grid; /* affichage en grille (colonnes) */
+    grid-template-columns: 1fr 1fr; /* définit les colonnes de la grille */
+    gap: 3rem; /* espace entre les éléments d'une grille ou d'un flex */
+}
+
+/* La colonne des coordonnées. */
+.contact-info {
+    display: flex; /* affichage en ligne souple (flex) */
+    flex-direction: column; /* éléments les uns sous les autres */
+    gap: 1.5rem; /* espace entre les éléments d'une grille ou d'un flex */
+    overflow-wrap: anywhere; /* autorise à couper les mots trop longs */
+}
+
+/* Un bloc (Email, LinkedIn, GitHub) avec une ligne en dessous. */
+.contact-item {
+    border-bottom: 1px solid var(--bg-card); /* bordure en bas */
+    padding-bottom: 1rem; /* espace intérieur en bas */
+}
+
+/* Le mot « Email », « LinkedIn »... en violet. */
+.contact-item strong {
+    color: var(--accent-secondary); /* couleur du texte */
+}
+
+/* Les liens de contact, en blanc. */
+.contact-item a {
+    color: var(--text-primary); /* couleur du texte */
+    text-decoration: none; /* supprime le soulignement */
+}
+
+/* Les liens deviennent bleus au survol. */
+.contact-item a:hover {
+    color: var(--accent-primary); /* couleur du texte */
+}
+
+/* Le bouton « Télécharger mes CV ». */
+.contact-cv {
+    align-self: flex-start; /* alignement de cet élément seul dans son conteneur */
+}
+
+/* Le formulaire : les champs sont les uns sous les autres. */
+.contact-form {
+    display: flex; /* affichage en ligne souple (flex) */
+    flex-direction: column; /* éléments les uns sous les autres */
+    gap: 1rem; /* espace entre les éléments d'une grille ou d'un flex */
+}
+
+/* Un champ avec son étiquette. */
+.form-group {
+    display: flex; /* affichage en ligne souple (flex) */
+    flex-direction: column; /* éléments les uns sous les autres */
+    gap: .4rem; /* espace entre les éléments d'une grille ou d'un flex */
+}
+
+/* L'étiquette (« Nom * », « Email * »...). */
+.form-group label {
+    color: var(--text-secondary); /* couleur du texte */
+    font-size: .9rem; /* taille du texte */
+}
+
+/* Les champs de saisie : fond sombre, coins arrondis. */
 input, textarea {
-    background: var(--bg-card);
-    border: 1px solid transparent;
-    border-radius: 12px;
-    color: var(--text-primary);
-    padding: .9rem 1rem;
-    font: inherit;
+    background: var(--bg-card); /* fond (couleur ou dégradé) */
+    border: 1px solid transparent; /* bordure (épaisseur, style, couleur) */
+    border-radius: 12px; /* arrondi des coins */
+    color: var(--text-primary); /* couleur du texte */
+    padding: .9rem 1rem; /* espace À L'INTÉRIEUR de l'élément (entre le bord et son contenu) */
+    font: inherit; /* raccourci : style, graisse, taille et police en une ligne */
 }
-input:focus, textarea:focus { outline: none; border-color: var(--accent-primary); box-shadow: 0 0 15px rgba(0, 212, 255, .2); }
-textarea { resize: vertical; min-height: 150px; }
-.error { color: var(--accent-tertiary); font-size: .85rem; }
-.success-message { color: var(--accent-primary); text-align: center; }
 
-/* Bouton revenir en haut */
+/* Quand on clique dans un champ : bordure bleue et léger halo. */
+input:focus, textarea:focus {
+    outline: none; /* supprime le contour */
+    border-color: var(--accent-primary); /* couleur de la bordure */
+    box-shadow: 0 0 15px rgba(0, 212, 255, .2); /* ombre / halo autour de l'élément */
+}
+
+/* La zone de message : on peut l'agrandir en hauteur. */
+textarea {
+    resize: vertical; /* redimensionnable seulement en hauteur */
+    min-height: 150px; /* hauteur minimale */
+}
+
+/* Les messages d'erreur du formulaire, en rose. */
+.error {
+    color: var(--accent-tertiary); /* couleur du texte */
+    font-size: .85rem; /* taille du texte */
+}
+
+/* Le message de confirmation après l'envoi, en bleu. */
+.success-message {
+    color: var(--accent-primary); /* couleur du texte */
+    text-align: center; /* texte centré */
+}
+
+/* ==============================================================
+   BOUTON « REVENIR EN HAUT »
+   ============================================================== */
+/* La flèche ronde en bas à droite de l'écran (cachée au départ). */
 .scroll-top {
-    position: fixed;
-    right: 1.5rem;
-    bottom: 1.5rem;
-    width: 46px;
-    height: 46px;
-    border: 0;
-    border-radius: 50%;
-    background: var(--gradient);
-    color: var(--bg-dark);
-    font-size: 1.2rem;
-    cursor: pointer;
-    visibility: hidden;
-    z-index: 999;
+    position: fixed; /* reste collé à l'écran même quand on défile */
+    right: 1.5rem; /* distance par rapport à la droite */
+    bottom: 1.5rem; /* distance par rapport au bas */
+    width: 46px; /* largeur */
+    height: 46px; /* hauteur */
+    border: 0; /* bordure (épaisseur, style, couleur) */
+    border-radius: 50%; /* arrondi des coins */
+    background: var(--gradient); /* fond (couleur ou dégradé) */
+    color: var(--bg-dark); /* couleur du texte */
+    font-size: 1.2rem; /* taille du texte */
+    cursor: pointer; /* curseur en forme de main (cliquable) */
+    visibility: hidden; /* caché mais garde sa place */
+    z-index: 999; /* ordre d'empilement (plus le nombre est grand, plus l'élément est au-dessus) */
 }
-.scroll-top.visible { visibility: visible; }
 
-/* Tablette et téléphone */
+/* index.js ajoute la classe 'visible' quand on a défilé : la flèche apparaît. */
+.scroll-top.visible {
+    visibility: visible; /* visible */
+}
+
+/* ==============================================================
+   TABLETTE ET TÉLÉPHONE
+   ============================================================== */
+/* Tout ce qui suit s'applique seulement quand l'écran fait 860 px de large ou moins. */
 @media (max-width: 860px) {
-    section { padding: 8rem 1.25rem 1rem; }
-    #accueil, .about-content, .contact-content { grid-template-columns: 1fr; gap: 2.5rem; }
-    #accueil { padding-bottom: 2rem; }
-    .portrait { max-width: 280px; }
-    .projects-grid { grid-template-columns: repeat(2, 1fr); }
-    .project-card:nth-child(3n+2) { top: 0; }
-    .skill-group { grid-template-columns: 1fr; }
+    /* Moins d'espace sur les côtés. */
+    section {
+        padding: 8rem 1.25rem 1rem; /* espace À L'INTÉRIEUR de l'élément (entre le bord et son contenu) */
+    }
+
+    /* Une seule colonne au lieu de deux. */
+    #accueil, .about-content, .contact-content {
+        grid-template-columns: 1fr; /* définit les colonnes de la grille */
+        gap: 2.5rem; /* espace entre les éléments d'une grille ou d'un flex */
+    }
+
+    /* Un peu d'espace en bas. */
+    #accueil {
+        padding-bottom: 2rem; /* espace intérieur en bas */
+    }
+
+    /* Portrait plus petit. */
+    .portrait {
+        max-width: 280px; /* largeur maximale */
+    }
+
+    /* 2 colonnes de projets au lieu de 3. */
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr); /* définit les colonnes de la grille */
+    }
+
+    /* On annule le décalage vers le bas. */
+    .project-card:nth-child(3n+2) {
+        top: 0; /* distance par rapport au haut */
+    }
+
+    /* Titre au-dessus des logos au lieu d'à côté. */
+    .skill-group {
+        grid-template-columns: 1fr; /* définit les colonnes de la grille */
+    }
+
 }
+
+/* Petits téléphones (560 px ou moins). */
 @media (max-width: 560px) {
-    .skill-list { grid-template-columns: repeat(3, 1fr); }
-    .skill-ring { width: 88px; height: 88px; }
-    nav a { font-size: .82rem; padding: .15rem .55rem; }
-    .projects-grid { grid-template-columns: 1fr; max-width: 340px; margin: 0 auto; }
+    /* 3 logos par ligne. */
+    .skill-list {
+        grid-template-columns: repeat(3, 1fr); /* définit les colonnes de la grille */
+    }
+
+    /* Cercles un peu plus petits. */
+    .skill-ring {
+        width: 88px; /* largeur */
+        height: 88px; /* hauteur */
+    }
+
+    /* Liens du menu plus petits. */
+    nav a {
+        font-size: .82rem; /* taille du texte */
+        padding: .15rem .55rem; /* espace À L'INTÉRIEUR de l'élément (entre le bord et son contenu) */
+    }
+
+    /* 1 seule colonne de projets, centrée. */
+    .projects-grid {
+        grid-template-columns: 1fr; /* définit les colonnes de la grille */
+        max-width: 340px; /* largeur maximale */
+        margin: 0 auto; /* espace À L'EXTÉRIEUR de l'élément */
+    }
+
 }
+
+/* Pour les personnes qui ont désactivé les animations dans leur système : on les coupe. */
 @media (prefers-reduced-motion: reduce) {
-    .orbit { animation: none; }
-    .skill-ring { transition: none; }
+    /* Les cercles autour du monogramme tournent lentement (animation « spin »). */
+    .orbit {
+        animation: none; /* animation (nom, durée, courbe, répétition) */
+    }
+
+    /* Le cercle autour du logo. Le dégradé conique se remplit selon --level (le niveau mis dans le HTML). */
+    .skill-ring {
+        transition: none; /* animation douce quand une valeur change (survol, etc.) */
+    }
+
 }
 
-/* Bouton "Voir la démo" (vidéo) */
-.demo-button { width: auto; margin: 0 1rem .6rem 0; padding: .45rem 1.3rem; border-radius: 50px; background: var(--gradient-glam); color: var(--bg-dark); font-weight: 700; }
-.demo-button[hidden] { display: none; }
+/* ==============================================================
+   BOUTON « VOIR LA DÉMO » (VIDÉO E-COMMERCE)
+   ============================================================== */
+/* Le bouton « Voir la démo ». Il reste caché tant que la vidéo n'existe pas. */
+.demo-button {
+    width: auto; /* largeur */
+    margin: 0 1rem .6rem 0; /* espace À L'EXTÉRIEUR de l'élément */
+    padding: .45rem 1.3rem; /* espace À L'INTÉRIEUR de l'élément (entre le bord et son contenu) */
+    border-radius: 50px; /* arrondi des coins */
+    background: var(--gradient-glam); /* fond (couleur ou dégradé) */
+    color: var(--bg-dark); /* couleur du texte */
+    font-weight: 700; /* épaisseur du texte (400 normal, 700 gras) */
+}
 
-/* Animation d'ouverture */
-#intro { position: fixed; inset: 0; z-index: 2000; background: var(--bg-dark); cursor: pointer; }
-#intro.ouvre { background: transparent; }
-#intro canvas { display: block; width: 100%; height: 100%; }
-#intro button { position: absolute; right: 1.5rem; bottom: 1.5rem; background: var(--bg-dark); }
-.intro-running { overflow: hidden; }
+/* Tant que l'attribut 'hidden' est présent, le bouton n'est pas affiché. */
+.demo-button[hidden] {
+    display: none; /* l'élément est caché complètement */
+}
 
-/* Entrée de l'accueil juste après l'animation */
-.intro-done .hero-text > * { animation: entree .9s ease backwards; }
-.intro-done .hero-text > :nth-child(1) { animation-delay: .25s; }
-.intro-done .hero-text > :nth-child(2) { animation-delay: .45s; }
-.intro-done .hero-text > :nth-child(3) { animation-delay: .65s; }
-.intro-done #accueil .portrait { animation: devoile 1.3s ease .35s backwards; }
-@keyframes entree { from { opacity: 0; transform: translateX(-40px); } }
-@keyframes devoile { from { clip-path: inset(100% -30% -30% -30%); } to { clip-path: inset(-30% -30% -30% -30%); } }
+/* ==============================================================
+   ANIMATION D'OUVERTURE (INTRO.JS)
+   ============================================================== */
+/* L'écran noir plein écran de l'animation, au-dessus de tout le reste. */
+#intro {
+    position: fixed; /* reste collé à l'écran même quand on défile */
+    inset: 0; /* distance sur les 4 côtés à la fois (haut, droite, bas, gauche) */
+    z-index: 2000; /* ordre d'empilement (plus le nombre est grand, plus l'élément est au-dessus) */
+    background: var(--bg-dark); /* fond (couleur ou dégradé) */
+    cursor: pointer; /* curseur en forme de main (cliquable) */
+}
+
+/* Pendant l'ouverture, le fond devient transparent pour révéler la page. */
+#intro.ouvre {
+    background: transparent; /* fond (couleur ou dégradé) */
+}
+
+/* Le dessin animé (canvas) prend tout l'écran. */
+#intro canvas {
+    display: block; /* occupe toute la largeur disponible */
+    width: 100%; /* largeur */
+    height: 100%; /* hauteur */
+}
+
+/* Le bouton « Passer », en bas à droite. */
+#intro button {
+    position: absolute; /* positionné par rapport à son parent */
+    right: 1.5rem; /* distance par rapport à la droite */
+    bottom: 1.5rem; /* distance par rapport au bas */
+    background: var(--bg-dark); /* fond (couleur ou dégradé) */
+}
+
+/* Pendant l'animation, on empêche de défiler. */
+.intro-running {
+    overflow: hidden; /* cache ce qui dépasse */
+}
+
+/* ==============================================================
+   ENTRÉE DE L'ACCUEIL JUSTE APRÈS L'ANIMATION
+   ============================================================== */
+/* Quand l'intro est finie (classe 'intro-done' ajoutée à la page), chaque élément du texte d'accueil glisse depuis la gauche. */
+.intro-done .hero-text > * {
+    animation: entree .9s ease backwards; /* animation (nom, durée, courbe, répétition) */
+}
+
+/* Le titre arrive en premier. */
+.intro-done .hero-text > :nth-child(1) {
+    animation-delay: .25s; /* délai avant le début de l'animation */
+}
+
+/* Puis le sous-titre. */
+.intro-done .hero-text > :nth-child(2) {
+    animation-delay: .45s; /* délai avant le début de l'animation */
+}
+
+/* Puis les boutons. */
+.intro-done .hero-text > :nth-child(3) {
+    animation-delay: .65s; /* délai avant le début de l'animation */
+}
+
+/* Le portrait se dévoile de bas en haut. */
+.intro-done #accueil .portrait {
+    animation: devoile 1.3s ease .35s backwards; /* animation (nom, durée, courbe, répétition) */
+}
+
+/* Animation « entree » : part invisible et décalée vers la gauche. */
+@keyframes entree {
+    from {
+        opacity: 0; /* transparence (1 = visible, 0 = invisible) */
+        transform: translateX(-40px); /* déplacement, zoom ou rotation */
+    }
+
+}
+
+/* Animation « devoile » : la photo se révèle progressivement. */
+@keyframes devoile {
+    from {
+        clip-path: inset(100% -30% -30% -30%); /* découpe la zone visible de l'élément */
+    }
+
+    to {
+        clip-path: inset(-30% -30% -30% -30%); /* découpe la zone visible de l'élément */
+    }
+
+}
+
+/* Pour les personnes qui ont désactivé les animations dans leur système : on les coupe. */
 @media (prefers-reduced-motion: reduce) {
-    .intro-done .hero-text > *, .intro-done #accueil .portrait { animation: none; }
+    /* Sans animation pour les personnes qui les ont désactivées. */
+    .intro-done .hero-text > *, .intro-done #accueil .portrait {
+        animation: none; /* animation (nom, durée, courbe, répétition) */
+    }
+
+}
+
+/* ==============================================================
+   AJOUTS RÉCENTS
+   ============================================================== */
+/* Le bouton « regarder ma présentation EF3 » : espace au-dessus pour ne plus être collé aux certifications. */
+#certifications > .ghost-button {
+    margin-top: 3rem; /* espace au-dessus de l'élément */
+}
+
+/* Veille : les 3 questions (pourquoi, comment, ce que ça m'a apporté). */
+.veille-question {
+    max-width: 70ch; /* largeur maximale */
+    margin-bottom: 2.5rem; /* espace sous l'élément */
+}
+
+/* Le titre de chaque question, en bleu italique. */
+.veille-question h3 {
+    font-size: 1.6rem; /* taille du texte */
+    font-style: italic; /* texte en italique */
+    color: var(--accent-primary); /* couleur du texte */
+    margin-bottom: .8rem; /* espace sous l'élément */
+}
+
+/* Texte des réponses, en gris. */
+.veille-question p, .veille-question li {
+    color: var(--text-secondary); /* couleur du texte */
+    font-size: 1.02rem; /* taille du texte */
+}
+
+/* Espace sous chaque paragraphe. */
+.veille-question p {
+    margin-bottom: .9rem; /* espace sous l'élément */
+}
+
+/* Les mots en gras apparaissent en blanc. */
+.veille-question strong {
+    color: var(--text-primary); /* couleur du texte */
+}
+
+/* Liste sans puces par défaut (on met nos propres puces). */
+.veille-question ul {
+    list-style: none; /* supprime les puces */
+    margin: 0 0 1rem; /* espace À L'EXTÉRIEUR de l'élément */
+}
+
+/* Chaque élément de liste, avec de la place pour la puce. */
+.veille-question li {
+    position: relative; /* positionné par rapport à sa place normale */
+    padding-left: 1.2rem; /* espace intérieur à gauche */
+    margin-bottom: .6rem; /* espace sous l'élément */
+}
+
+/* La petite puce ronde dégradée. */
+.veille-question li::before {
+    content: ""; /* texte ou élément généré par le CSS */
+    position: absolute; /* positionné par rapport à son parent */
+    left: 0; /* distance par rapport à la gauche */
+    top: .65em; /* distance par rapport au haut */
+    width: 6px; /* largeur */
+    height: 6px; /* hauteur */
+    border-radius: 50%; /* arrondi des coins */
+    background: var(--gradient); /* fond (couleur ou dégradé) */
+}
+
+/* Un peu plus d'espace avant la 3e question. */
+.veille-apport {
+    margin-top: 3rem; /* espace au-dessus de l'élément */
+    margin-bottom: 0; /* espace sous l'élément */
+}
+
+/* Capture de l'alerte en PETIT : colonnes de 200 à 240 px au lieu d'étirer l'image sur toute la largeur. Cette règle remplace la précédente car elle est plus bas dans le fichier. */
+.veille-screenshots {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 240px)); /* définit les colonnes de la grille */
+}
+
+/* Les puces du contenu de la certification (liste sans puces par défaut). */
+.certification-details {
+    list-style: none; /* supprime les puces */
+    margin: .4rem 0 .8rem; /* espace À L'EXTÉRIEUR de l'élément */
+    padding: 0; /* espace À L'INTÉRIEUR de l'élément (entre le bord et son contenu) */
+    color: var(--text-secondary); /* couleur du texte */
+    font-size: .9rem; /* taille du texte */
+}
+
+/* Chaque ligne de la liste, avec de la place pour la puce. */
+.certification-details li {
+    position: relative; /* positionné par rapport à sa place normale */
+    padding-left: 1.1rem; /* espace intérieur à gauche */
+    margin-bottom: .25rem; /* espace sous l'élément */
+}
+
+/* La petite puce ronde dégradée. */
+.certification-details li::before {
+    content: ""; /* texte ou élément généré par le CSS */
+    position: absolute; /* positionné par rapport à son parent */
+    left: 0; /* distance par rapport à la gauche */
+    top: .55em; /* distance par rapport au haut */
+    width: 6px; /* largeur */
+    height: 6px; /* hauteur */
+    border-radius: 50%; /* arrondi des coins */
+    background: var(--gradient); /* fond (couleur ou dégradé) */
+}
+
+/* Le texte « Intérêt pour mon BTS SLAM ». */
+.certification-interet {
+    color: var(--text-secondary); /* couleur du texte */
+    font-size: .9rem; /* taille du texte */
+    margin-bottom: .7rem; /* espace sous l'élément */
+}
+
+/* Le début en gras apparaît en blanc. */
+.certification-interet strong {
+    color: var(--text-primary); /* couleur du texte */
+    font-weight: 600; /* épaisseur du texte (400 normal, 700 gras) */
 }

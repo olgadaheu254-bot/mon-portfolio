@@ -1,120 +1,156 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio - Développeuse Web</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Manrope:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <!-- Animation d'ouverture (voir intro.js) -->
-    <div id="intro">
-        <canvas aria-hidden="true"></canvas>
-        <button type="button" class="ghost-button">Passer</button>
-    </div>
-    <noscript><style>#intro { display: none; }</style></noscript>
-    <script src="intro.js"></script>
+<!-- ================================================================== -->
+<!-- INDEX.HTML : la structure (le contenu) de ton portfolio -->
 
-    <nav>
-        <ul>
-            <li><a href="#accueil" class="nav-link">Accueil</a></li>
-            <li><a href="#apropos" class="nav-link">À propos</a></li>
-            <li><a href="#competences" class="nav-link">Compétences</a></li>
-            <li><a href="#certifications" class="nav-link">Certifications</a></li>
-            <li><a href="#projets" class="nav-link">Projets</a></li>
-            <li><a href="#veille" class="nav-link">Veille</a></li>
-            <li><a href="#contact" class="nav-link">Contact</a></li>
+<!-- Comment lire ce fichier : -->
+<!-- - Une balise s'ouvre avec <nom> et se ferme avec </nom>. Ce qu'il y a -->
+<!--   entre les deux est son contenu. -->
+<!-- - class="xxx" donne un nom à un élément : le fichier style.css s'en sert -->
+<!--   pour le mettre en forme (voir les règles .xxx dans style.css). -->
+<!-- - id="xxx" est un nom unique : il sert au CSS (#xxx), au menu (href="#xxx") -->
+<!--   et au JavaScript. -->
+<!-- - Ces commentaires n'ont AUCUN effet sur le site : tu peux les garder -->
+<!--   ou les effacer. -->
+<!-- ================================================================== -->
+<!DOCTYPE html>  <!-- dit au navigateur que c'est une page web moderne (HTML5) -->
+<html lang="fr">  <!-- début de la page ; lang="fr" : la page est en français -->
+<head>  <!-- l'en-tête : des informations pour le navigateur, rien ne s'affiche ici -->
+    <meta charset="UTF-8">  <!-- lit correctement les accents et les caractères spéciaux -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  <!-- adapte la page à la largeur d'un téléphone -->
+    <title>Portfolio - Développeuse Web</title>  <!-- le texte écrit dans l'onglet du navigateur -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">  <!-- prépare la connexion à Google Fonts (chargement plus rapide) -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>  <!-- idem, pour les fichiers de polices -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Manrope:wght@400;500;600;700&display=swap">  <!-- charge les polices Bodoni Moda (titres) et Manrope (texte) depuis internet -->
+    <link rel="stylesheet" href="style.css">  <!-- relie le fichier de style : c'est lui qui donne les couleurs et la mise en page -->
+</head>  <!-- fin de l'en-tête -->
+<body>  <!-- le corps de la page : tout ce qui est visible -->
+    <!-- Animation d'ouverture (voir intro.js) -->
+    <!-- Animation d'ouverture (dessinée par intro.js, mise en forme dans style.css, section 'Animation d'ouverture') -->
+    <div id="intro">  <!-- écran noir plein écran au chargement -->
+        <canvas aria-hidden="true"></canvas>  <!-- la zone de dessin où intro.js trace le monogramme OD -->
+        <button type="button" class="ghost-button">Passer</button>  <!-- bouton pour passer l'animation -->
+    </div>
+    <noscript><style>#intro { display: none; }</style></noscript>  <!-- si JavaScript est désactivé, on cache l'intro pour ne pas bloquer le site -->
+    <script src="intro.js"></script>  <!-- lance l'animation d'ouverture (fichier intro.js, dans le même dossier) -->
+
+    <!-- MENU DU HAUT : chaque lien amène à la section qui porte l'id correspondant (href="#accueil" va vers id="accueil") -->
+    <nav>  <!-- la barre du haut, fixée à l'écran -->
+        <ul>  <!-- liste des liens -->
+            <li><a href="#accueil" class="nav-link">Accueil</a></li>  <!-- lien vers la section Accueil ; la classe nav-link sert à index.js pour surligner le lien actif -->
+            <li><a href="#apropos" class="nav-link">À propos</a></li>  <!-- vers À propos -->
+            <li><a href="#competences" class="nav-link">Compétences</a></li>  <!-- vers Compétences -->
+            <li><a href="#certifications" class="nav-link">Certifications</a></li>  <!-- vers Certifications -->
+            <li><a href="#projets" class="nav-link">Projets</a></li>  <!-- vers Projets -->
+            <li><a href="#veille" class="nav-link">Veille</a></li>  <!-- vers Veille -->
+            <li><a href="#contact" class="nav-link">Contact</a></li>  <!-- vers Contact -->
         </ul>
     </nav>
 
+    <!-- ==================== SECTION ACCUEIL ==================== -->
     <!-- Accueil -->
-    <section id="accueil">
-        <div class="hero-text">
-            <h1>Daheu Tchawe<br>Olga Leslie</h1>
-            <p class="hero-subtitle">Développeuse Web, BTS SIO SLAM</p>
-            <div class="hero-actions">
-                <a href="#projets" class="cta-button">Voir mes projets</a>
-                <a href="../images/cvpro.pdf" class="ghost-button" target="_blank">Ouvrir mon CV</a>
+    <section id="accueil">  <!-- section = grand bloc de la page ; id="accueil" : son nom, utilisé par le menu -->
+        <div class="hero-text">  <!-- bloc de texte à gauche (nom, sous-titre, boutons) -->
+            <h1>Daheu Tchawe<br>Olga Leslie</h1>  <!-- le titre principal : ton nom ; <br> = retour à la ligne -->
+            <p class="hero-subtitle">Développeuse Web, BTS SIO SLAM</p>  <!-- la ligne sous ton nom -->
+            <div class="hero-actions">  <!-- les deux boutons côte à côte -->
+                <a href="#projets" class="cta-button">Voir mes projets</a>  <!-- bouton plein ; mène à la section Projets (#projets) -->
+                <a href="../images/cvpro.pdf" class="ghost-button" target="_blank">Ouvrir mon CV</a>  <!-- bouton à bordure ; ouvre ton CV (images/cvpro.pdf) dans un nouvel onglet (target="_blank") -->
             </div>
         </div>
         <!-- Ta photo : images/portrait.jpg (verticale) -->
-        <div class="photo portrait" data-file="portrait.jpg"><img src="../images/moi.jpg" alt="Portrait d'Olga Daheu" onerror="this.remove()"></div>
+        <div class="photo portrait" data-file="portrait.jpg"><img src="../images/moi.jpg" alt="Portrait d'Olga Daheu" onerror="this.remove()"></div>  <!-- ton portrait. src = chemin de l'image ; alt = description pour les lecteurs d'écran ; onerror = si l'image est introuvable, on la retire et le cadre affiche le nom du fichier (data-file) -->
     </section>
 
+    <!-- ==================== SECTION À PROPOS ==================== -->
     <!-- À propos -->
-    <section id="apropos">
-        <h2>À propos de moi</h2>
-        <div class="about-content">
-            <div class="about-text">
-                <p class="about-hello">Bonjour, moi c'est Olga.</p>
-                <p>Je suis étudiante en BTS SIO, option SLAM (Solutions Logicielles et Applications Métiers).</p>
+    <section id="apropos">  <!-- section À propos de moi -->
+        <h2>À propos de moi</h2>  <!-- titre de section (h2) -->
+        <div class="about-content">  <!-- deux colonnes : texte puis monogramme -->
+            <div class="about-text">  <!-- colonne de texte -->
+                <p class="about-hello">Bonjour, moi c'est Olga.</p>  <!-- la phrase d'accroche, en dégradé -->
+                <p>Je suis étudiante en deuxième année de BTS SIO, option SLAM (Solutions Logicielles et Applications Métiers).</p>
                 <p>J'aime le développement web et les nouvelles technologies, et surtout créer des applications modernes qui fonctionnent bien.</p>
                 <p>Mon objectif : imaginer des solutions utiles aux personnes qui s'en servent, en respectant les bonnes pratiques du développement.</p>
+
+
+                <h3><p><strong>Mon parcours scolaire</strong></p></h3>  <!-- sous-titre en gras (h3) -->
+
+                <p>2025-2027 BTS SIO option SLAM à l'Institut National Supérieur des Technologies Avancées(INSTA-Paris).</p>
+                <P>2024-2025 Prépa MPSI(Mathématiques, Physique, Sciences de l'Ingénieur) aux campus des métiers sainte-croix saint-euvert(orléans).</P>
+                <p>Baccalauréat Série D (SVTEEHB, MATHS, PHYSIQUE ET CHIMIE) au Lycée de Bana (Cameroun).</p>
             </div>
             <!-- Monogramme OD (dessiné en SVG, aucune image à ajouter) -->
+            <!-- Le monogramme OD est un dessin SVG : il est écrit en code, aucune image n'est nécessaire. -->
+            <!-- Il se règle dans style.css avec les classes .monogram et .orbit. -->
             <svg class="monogram" viewBox="0 0 400 400" role="img" aria-label="Monogramme OD, initiales d'Olga Daheu">
-                <defs>
-                    <linearGradient id="gradO" x1="0" y1="0" x2="1" y2="1">
+                <defs>  <!-- définitions réutilisées plus bas : ici deux dégradés de couleurs -->
+                    <linearGradient id="gradO" x1="0" y1="0" x2="1" y2="1">  <!-- dégradé du O : bleu vers violet -->
                         <stop offset="0" stop-color="#00d4ff"/>
                         <stop offset="1" stop-color="#b84fff"/>
                     </linearGradient>
-                    <linearGradient id="gradD" x1="1" y1="0" x2="0" y2="1">
+                    <linearGradient id="gradD" x1="1" y1="0" x2="0" y2="1">  <!-- dégradé du D : blanc, rose, violet -->
                         <stop offset="0" stop-color="#ffffff"/>
                         <stop offset="0.45" stop-color="#ff6b9d"/>
                         <stop offset="1" stop-color="#b84fff"/>
                     </linearGradient>
                 </defs>
-                <g class="orbit">
-                    <circle cx="200" cy="200" r="184" fill="none" stroke="url(#gradO)" stroke-width="1" opacity="0.7"/>
-                    <circle cx="200" cy="200" r="168" fill="none" stroke="#b84fff" stroke-width="1" stroke-dasharray="1 9" opacity="0.8"/>
-                    <circle cx="200" cy="16" r="5" fill="#00d4ff"/>
+                <g class="orbit">  <!-- groupe de cercles qui tournent lentement autour des lettres -->
+                    <circle cx="200" cy="200" r="184" fill="none" stroke="url(#gradO)" stroke-width="1" opacity="0.7"/>  <!-- grand cercle fin -->
+                    <circle cx="200" cy="200" r="168" fill="none" stroke="#b84fff" stroke-width="1" stroke-dasharray="1 9" opacity="0.8"/>  <!-- cercle en pointillés -->
+                    <circle cx="200" cy="16" r="5" fill="#00d4ff"/>  <!-- petits points de couleur sur l'orbite -->
                     <circle cx="359" cy="292" r="4" fill="#ff6b9d"/>
                     <circle cx="41" cy="292" r="3" fill="#b84fff"/>
                 </g>
-                <g transform="translate(0 6)">
-                    <path fill="url(#gradO)" fill-rule="evenodd" d="M77 190a88 112 0 1 0 176 0a88 112 0 1 0 -176 0Z M110 190a55 106 0 1 0 110 0a55 106 0 1 0 -110 0Z"/>
-                    <path fill="url(#gradD)" stroke="#0a0a0a" stroke-width="7" paint-order="stroke" d="M170 130H218C290 130 327 170 327 220S290 310 218 310H170V305C186 304 190 300 190 290V150C190 140 186 136 170 135Z M218 135V305C265 305 292 272 292 220S265 135 218 135Z"/>
+                <g transform="translate(0 6)">  <!-- groupe des deux lettres, décalé de 6 pixels vers le bas -->
+                    <path fill="url(#gradO)" fill-rule="evenodd" d="M77 190a88 112 0 1 0 176 0a88 112 0 1 0 -176 0Z M110 190a55 106 0 1 0 110 0a55 106 0 1 0 -110 0Z"/>  <!-- la lettre O (forme tracée avec des coordonnées) -->
+                    <path fill="url(#gradD)" stroke="#0a0a0a" stroke-width="7" paint-order="stroke" d="M170 130H218C290 130 327 170 327 220S290 310 218 310H170V305C186 304 190 300 190 290V150C190 140 186 136 170 135Z M218 135V305C265 305 292 272 292 220S265 135 218 135Z"/>  <!-- la lettre D, avec un contour noir -->
                 </g>
-                <path fill="#ffffff" d="M318 78Q321 96 339 99Q321 102 318 120Q315 102 297 99Q315 96 318 78Z"/>
-                <path fill="#ff6b9d" d="M76 316Q78 327 89 329Q78 331 76 342Q74 331 63 329Q74 327 76 316Z"/>
+                <path fill="#ffffff" d="M318 78Q321 96 339 99Q321 102 318 120Q315 102 297 99Q315 96 318 78Z"/>  <!-- petite étoile blanche -->
+                <path fill="#ff6b9d" d="M76 316Q78 327 89 329Q78 331 76 342Q74 331 63 329Q74 327 76 316Z"/>  <!-- petite étoile rose -->
             </svg>
         </div>
     </section>
 
+    <!-- ==================== SECTION COMPÉTENCES ==================== -->
     <!-- Compétences -->
-    <section id="competences">
+    <section id="competences">  <!-- section Mes compétences -->
         <h2>Mes compétences</h2>
         <!-- Logos : Devicon. Le chiffre après "level" règle l'anneau (sur 100). -->
+        <!-- Chaque groupe (Frontend, Backend, Outils) contient une liste de compétences. -->
+        <!-- Pour chaque compétence : le chiffre après « level » règle le remplissage du cercle (sur 100) ; -->
+        <!-- title= est le texte affiché quand on survole ; src= est l'adresse du logo (Devicon, chargé depuis internet) ; -->
+        <!-- le nom écrit dans <span> s'affiche sous le logo. -->
         <div class="skill-group">
             <h3>Frontend</h3>
             <ul class="skill-list">
+                <!-- HTML5 : niveau 90 % -->
                 <li class="skill">
                     <div class="skill-ring" style="--level: 90" title="Niveau : 90 %">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/html5/html5-original.svg" alt="" width="46" height="46">
                     </div>
                     <span>HTML5</span>
                 </li>
+                <!-- CSS3 : niveau 85 % -->
                 <li class="skill">
                     <div class="skill-ring" style="--level: 85" title="Niveau : 85 %">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/css3/css3-original.svg" alt="" width="46" height="46">
                     </div>
                     <span>CSS3</span>
                 </li>
+                <!-- JavaScript : niveau 50 % -->
                 <li class="skill">
                     <div class="skill-ring" style="--level: 50" title="Niveau : 50 %">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/javascript/javascript-original.svg" alt="" width="46" height="46">
                     </div>
                     <span>JavaScript</span>
                 </li>
+                <!-- jQuery : niveau 50 % -->
                 <li class="skill">
                     <div class="skill-ring" style="--level: 50" title="Niveau : 50 %">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/jquery/jquery-original.svg" alt="" width="46" height="46">
                     </div>
                     <span>jQuery</span>
                 </li>
+                <!-- Node.js : niveau 30 % -->
                 <li class="skill">
                     <div class="skill-ring" style="--level: 30" title="Niveau : 30 %">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/nodejs/nodejs-original.svg" alt="" width="46" height="46">
@@ -126,30 +162,35 @@
         <div class="skill-group">
             <h3>Backend</h3>
             <ul class="skill-list">
+                <!-- PHP : niveau 50 % -->
                 <li class="skill">
                     <div class="skill-ring" style="--level: 50" title="Niveau : 50 %">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/php/php-original.svg" alt="" width="46" height="46">
                     </div>
                     <span>PHP</span>
                 </li>
+                <!-- MySQL : niveau 80 % -->
                 <li class="skill">
                     <div class="skill-ring" style="--level: 80" title="Niveau : 80 %">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/mysql/mysql-original.svg" alt="" width="46" height="46">
                     </div>
                     <span>MySQL</span>
                 </li>
+                <!-- Symfony : niveau 10 % -->
                 <li class="skill">
                     <div class="skill-ring" style="--level: 10" title="Niveau : 10 %">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/symfony/symfony-original.svg" alt="" width="46" height="46">
                     </div>
                     <span>Symfony</span>
                 </li>
+                <!-- Python : niveau 20 % -->
                 <li class="skill">
                     <div class="skill-ring" style="--level: 20" title="Niveau : 20 %">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/python/python-original.svg" alt="" width="46" height="46">
                     </div>
                     <span>Python</span>
                 </li>
+                <!-- C# : niveau 20 % -->
                 <li class="skill">
                     <div class="skill-ring" style="--level: 20" title="Niveau : 20 %">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/csharp/csharp-original.svg" alt="" width="46" height="46">
@@ -161,30 +202,35 @@
         <div class="skill-group">
             <h3>Outils</h3>
             <ul class="skill-list">
+                <!-- Git : niveau 60 % -->
                 <li class="skill">
                     <div class="skill-ring" style="--level: 60" title="Niveau : 60 %">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/git/git-original.svg" alt="" width="46" height="46">
                     </div>
                     <span>Git</span>
                 </li>
+                <!-- GitHub : niveau 60 % -->
                 <li class="skill">
                     <div class="skill-ring" style="--level: 60" title="Niveau : 60 %">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/github/github-original.svg" alt="" width="46" height="46">
                     </div>
                     <span>GitHub</span>
                 </li>
+                <!-- VS Code : niveau 90 % -->
                 <li class="skill">
                     <div class="skill-ring" style="--level: 90" title="Niveau : 90 %">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/vscode/vscode-original.svg" alt="" width="46" height="46">
                     </div>
                     <span>VS Code</span>
                 </li>
+                <!-- Bootstrap : niveau 20 % -->
                 <li class="skill">
                     <div class="skill-ring" style="--level: 20" title="Niveau : 20 %">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/bootstrap/bootstrap-original.svg" alt="" width="46" height="46">
                     </div>
                     <span>Bootstrap</span>
                 </li>
+                <!-- Visual Studio : niveau 80 % -->
                 <li class="skill">
                     <div class="skill-ring" style="--level: 80" title="Niveau : 80 %">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/visualstudio/visualstudio-original.svg" alt="" width="46" height="46">
@@ -195,68 +241,91 @@
         </div>
     </section>
 
+     <!-- ==================== SECTION CERTIFICATIONS ==================== -->
      <!-- Certifications -->
-<section id="certifications">
+<section id="certifications">  <!-- section Certifications -->
     <h2>Certifications </h2>
-    <div class="certifications-grid">
+    <div class="certifications-grid">  <!-- la grille : les cartes se placent côte à côte selon la largeur de l'écran -->
        
-        <div class="certification-card">
-            <a class="certification-image" href="../images/python.png" target="_blank">
-                <div class="photo" data-file="certif-claude-code-101.jpg"><img src="../images/python.png" alt="Certificat Claude Code 101" onerror="this.remove()"></div>
+        <!-- UNE CARTE = une certification. Pour en ajouter une : copie un bloc complet <div class="certification-card"> ... </div> et change les textes et les images. -->
+        <div class="certification-card">  <!-- une carte de certification -->
+            <a class="certification-image" href="../images/python.png" target="_blank">  <!-- l'image est cliquable : elle ouvre le certificat (images/python.png) dans un nouvel onglet -->
+                <div class="photo" data-file="certif-claude-code-101.jpg"><img src="../images/python.png" alt="Certificat Python pour les débutants" onerror="this.remove()"></div>  <!-- cadre de l'image. data-file = nom affiché si l'image manque ; src = fichier du dossier images -->
             </a>
-            <div class="certification-content">
-                <h3>Python pour les débutants</h3>
-                <p class="certification-organisme">Kaggle</p>
-                <p class="certification-date">décembre 2026</p>
-                <p class="certification-description">Une formation pour apprendre les bases de la programmation en Python.</p>
-                <a href="../images/python.png" class="certification-link" target="_blank">Voir la certification</a>
+            <div class="certification-content">  <!-- les textes de la carte -->
+                <h3>Python pour les débutants</h3>  <!-- nom de la certification -->
+                <p class="certification-organisme">Kaggle</p>  <!-- organisme -->
+                <p class="certification-date">décembre 2026</p>  <!-- date -->
+                <p class="certification-description">Formation d'initiation à la programmation en Python, sans prérequis, en 7 leçons avec des exercices pratiques à chaque étape.</p>  <!-- courte description -->
+                <ul class="certification-details">  <!-- liste du contenu de la formation (une puce par <li>) -->
+                    <li>Syntaxe de base, variables et nombres</li>
+                    <li>Fonctions : appeler, définir et lire la documentation</li>
+                    <li>Booléens et conditions</li>
+                    <li>Listes : indexation, découpage, modification</li>
+                    <li>Boucles for et while, compréhensions de listes</li>
+                    <li>Chaînes de caractères et dictionnaires</li>
+                    <li>Utilisation des bibliothèques externes</li>
+                </ul>
+                <p class="certification-interet"><strong>Intérêt pour mon BTS SLAM :</strong> je retrouve la logique de programmation de mes projets (conditions, boucles, structures de données) dans un autre langage que PHP et C#.</p>  <!-- pourquoi c'est utile pour ton BTS -->
+                <a href="../images/python.png" class="certification-link" target="_blank">Voir la certification</a>  <!-- lien texte vers le certificat -->
             </div>
         </div>
 
          <div class="certification-card">
-            <a class="certification-image" href="../images/certif claude 101.pdf" target="_blank">
+            <a class="certification-image" href="../images/certif claude 101.pdf" target="_blank">  <!-- deuxième carte : l'image ouvre le PDF du certificat Claude 101 -->
                 <div class="photo" data-file="certif-claude-101.png"><img src="../images/certif-claude-101.png" alt="Certificat Claude 101" onerror="this.remove()"></div>
             </a>
             <div class="certification-content">
-                <h3>Claude 101</h3>
-                <p class="certification-organisme">Anthropic</p>
-                <p class="certification-date">Mai 2026</p>
-                <p class="certification-description">Une formation pour mieux utiliser Claude.</p>
+                <h3>Claude 101</h3>  <!-- nom de la certification -->
+                <p class="certification-organisme">Anthropic</p>  <!-- organisme -->
+                <p class="certification-date">Mai 2026</p>  <!-- date -->
+                <p class="certification-description">Formation officielle d'Anthropic pour utiliser l'assistant IA Claude dans le travail quotidien. Durée : 4 h, 4 chapitres de 12 cours, 10 questions (QCM).</p>
+                <ul class="certification-details">
+                    <li>Découvrir Claude : première conversation, obtenir de meilleurs résultats</li>
+                    <li>Organiser son travail : projets, artefacts, compétences (skills)</li>
+                    <li>Étendre Claude : connecter ses outils, recherche approfondie</li>
+                    <li>Cas d'usage par métier</li>
+                </ul>
+                <p class="certification-interet"><strong>Intérêt pour mon BTS SLAM :</strong> j'ai appris à rédiger des consignes claires et à vérifier les réponses d'une IA, ce qui m'aide pour la documentation et le débogage.</p>  <!-- pourquoi c'est utile pour ton BTS -->
                 <a href="../images/certif claude 101.pdf" class="certification-link" target="_blank">Voir la certification</a>
             </div>
         </div>
 
     </div>
 
-     <a href="https://canva.link/g2f1db3o20modwi" class="ghost-button" target="_blank">regarder ma présentation EF3</a>
+     <a href="https://canva.link/g2f1db3o20modwi" class="ghost-button" target="_blank">regarder ma présentation EF3</a>  <!-- bouton vers ta présentation EF3 (Canva) ; l'espace au-dessus est réglé dans style.css : #certifications > .ghost-button -->
 
 </section>
 
+    <!-- ==================== SECTION PROJETS ==================== -->
     <!-- Projets -->
-    <section id="projets">
+    <section id="projets">  <!-- section Projets -->
         <h2>Projets concrets</h2>
-        <div class="projects-grid">
-            <article class="project-card">
-                <div class="photo" data-file="projet-sav.png"><img src="../images/projet-sav.png" alt="Aperçu de l'application SAV" onerror="this.remove()"></div>
-                <div class="project-content">
-                    <h3>Application SAV</h3>
-                    <p>Application de service après-vente, en cours de développement.</p>
-                    <div class="project-tags"><span class="tag">C#</span><span class="tag">SQLite</span></div>
-                    <a href="https://github.com/olgadaheu254-bot/SavApp.git" class="project-link" target="_blank">Dépôt GitHub</a>
+        <div class="projects-grid">  <!-- grille de 3 colonnes (2 sur tablette, 1 sur téléphone) -->
+            <!-- UN PROJET = un bloc <article class="project-card">. Il contient l'image, le titre, la description, les étiquettes (tags) et le lien GitHub. -->
+            <article class="project-card">  <!-- carte du projet : Application SAV -->
+                <div class="photo" data-file="projet-sav.png"><img src="../images/projet-sav.png" alt="Aperçu de l'application SAV" onerror="this.remove()"></div>  <!-- image du projet (images/projet-sav.png) -->
+                <div class="project-content">  <!-- les textes du projet -->
+                    <h3>Application SAV</h3>  <!-- nom du projet -->
+                    <p>Application de service après-vente, en cours de développement.</p>  <!-- description -->
+                    <div class="project-tags"><span class="tag">C#</span><span class="tag">SQLite</span></div>  <!-- étiquettes des technologies : un <span class="tag"> par technologie -->
+                    <a href="https://github.com/olgadaheu254-bot/SavApp.git" class="project-link" target="_blank">Dépôt GitHub</a>  <!-- lien vers le dépôt GitHub (ouvre un nouvel onglet) -->
                 </div>
             </article>
             <article class="project-card">
-                <div class="photo" data-file="projet-ecommerce.png"><img src="../images/projet-ecommerce.png" alt="Aperçu du projet Site e-commerce" onerror="this.remove()"></div>
+                <div class="photo" data-file="projet-ecommerce.png"><img src="../images/projet-ecommerce.png" alt="Aperçu du projet Site e-commerce" onerror="this.remove()"></div>  <!-- image du projet e-commerce -->
+                 <!-- Vidéo de démonstration : tant que le fichier videos/ecommerce.mp4 n'existe pas, la vidéo et le bouton restent cachés (attribut hidden). -->
                  <!-- Démo : videos/ecommerce.mp4 (le bouton s'affiche dès que la vidéo est là) -->
-                    <video src="../videos/ecommerce.mp4" preload="metadata" hidden onloadedmetadata="this.nextElementSibling.hidden = false"></video>
-                    <button type="button" class="play demo-button" data-game="videos/ecommerce.mp4" data-title="Démo du site e-commerce" data-height="440" hidden>Voir la démo</button>
+                    <video src="../videos/ecommerce.mp4" preload="metadata" hidden onloadedmetadata="this.nextElementSibling.hidden = false"></video>  <!-- chargement léger de la vidéo (preload=metadata) ; dès qu'elle est trouvée, onloadedmetadata affiche le bouton juste après -->
+                    <button type="button" class="play demo-button" data-game="videos/ecommerce.mp4" data-title="Démo du site e-commerce" data-height="440" hidden>Voir la démo</button>  <!-- bouton qui ouvre la vidéo dans la fenêtre de jeu (data-game = fichier, data-title = titre, data-height = hauteur de la fenêtre) -->
                 <div class="project-content">
-                    <h3>Site e-commerce</h3>
+                    <h3>Site e-commerce</h3>  <!-- nom du projet -->
                     <p>Développement d'un site e-commerce complet avec gestion des produits, panier d'achat et système de paiement sécurisé.</p>
-                    <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">Bootstrap</span></div>
-                    <a href="https://github.com/olgadaheu254-bot/ecommerce" class="project-link" target="_blank">Dépôt GitHub</a>
+                    <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">Bootstrap</span></div>  <!-- technologies -->
+                    <a href="https://github.com/olgadaheu254-bot/ecommerce" class="project-link" target="_blank">Dépôt GitHub</a>  <!-- lien GitHub du site e-commerce -->
                 </div>
             </article>
+            <!-- Projet masqué pour l'instant : tout ce qui est entre le début et la fin d'un commentaire HTML est ignoré par le navigateur. Pour réafficher le Jeu PHP, supprime la ligne de début de commentaire (juste ici) et la ligne de fin, juste après la carte. -->
             <!-- Jeu PHP : à réafficher quand il sera fini (supprimer cette ligne et la flèche de fin)
             <article class="project-card">
                 <div class="photo" data-file="projet-php.jpg"><img src="../images/projet-php.jpg" alt="Aperçu du projet Jeu PHP" onerror="this.remove()"></div>
@@ -269,149 +338,174 @@
             </article>
             -->
             <article class="project-card">
+                <!-- Projet JOUABLE : le bouton .play ouvre le jeu dans une fenêtre sur la page (voir index.js). -->
                 <!-- Jeu jouable : data-game = page d'accueil du jeu -->
-                <button type="button" class="play" data-game="jeux/societe/home.html" data-title="Jeu de société">
+                <button type="button" class="play" data-game="jeux/societe/home.html" data-title="Jeu de société">  <!-- bouton Jouer : data-game = page d'accueil du jeu (dossier jeux/societe) ; data-title = titre de la fenêtre -->
                     <div class="photo" data-file="projet-societe.png"><img src="../images/projet-societe.png" alt="Aperçu du projet Jeu de société" onerror="this.remove()"></div>
-                    <span class="play-label">Jouer</span>
+                    <span class="play-label">Jouer</span>  <!-- la pastille « Jouer » par-dessus l'image -->
                 </button>
                 <div class="project-content">
-                    <h3>Jeu de société</h3>
+                    <h3>Jeu de société</h3>  <!-- nom du projet -->
                     <p>Des jeux qui mettent en valeur les mathématiques et les animations.</p>
                     <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
-                    <a href="https://github.com/olgadaheu254-bot/jeu-de-societe" class="project-link" target="_blank">Dépôt GitHub</a>
+                    <a href="https://github.com/olgadaheu254-bot/jeu-de-societe" class="project-link" target="_blank">Dépôt GitHub</a>  <!-- lien GitHub du jeu de société -->
                 </div>
             </article>
             
             <article class="project-card">
-                <button type="button" class="play" data-game="jeux/morty/index.html" data-title="Jeu de Morthy" data-height="800">
+                <button type="button" class="play" data-game="jeux/morty/index.html" data-title="Jeu de Morthy" data-height="800">  <!-- jeu de Morthy ; data-height="800" : fenêtre plus haute pour ce jeu -->
                     <div class="photo" data-file="projet-morthy.png"><img src="../images/projet-morthy.png" alt="Aperçu du projet Jeu de Morthy" onerror="this.remove()"></div>
                     <span class="play-label">Jouer</span>
                 </button>
                 <div class="project-content">
-                    <h3>Jeu de Morthy</h3>
+                    <h3>Jeu de Morthy</h3>  <!-- nom du projet -->
                     <p>Réussir à toucher la cible avant qu'elle ne disparaisse, selon la difficulté du niveau.</p>
                     <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
-                    <a href="https://github.com/olgadaheu254-bot/jQUERY_PROJECT_STARTING_FILES-master" class="project-link" target="_blank">Dépôt GitHub</a>
+                    <a href="https://github.com/olgadaheu254-bot/jQUERY_PROJECT_STARTING_FILES-master" class="project-link" target="_blank">Dépôt GitHub</a>  <!-- lien GitHub : attention, c'est le même dépôt que Musique Magique ; il faudra mettre le bon lien du jeu de Morthy -->
                 </div>
             </article>
             <article class="project-card">
-                <button type="button" class="play" data-game="jeux/musique/index.html" data-title="Musique Magique">
+                <button type="button" class="play" data-game="jeux/musique/index.html" data-title="Musique Magique">  <!-- Musique Magique -->
                     <div class="photo" data-file="projet-jquery.png"><img src="../images/projet-jquery.png" alt="Aperçu du projet Musique Magique" onerror="this.remove()"></div>
                     <span class="play-label">Jouer</span>
                 </button>
                 <div class="project-content">
-                    <h3>Musique Magique</h3>
+                    <h3>Musique Magique</h3>  <!-- nom du projet -->
                     <p>Clique sur un artiste ou tape son nom pour jouer son extrait. Une application musicale animée avec jQuery.</p>
                     <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">jQuery</span></div>
-                    <a href="https://github.com/olgadaheu254-bot/jQUERY_PROJECT_STARTING_FILES-master" class="project-link" target="_blank">Dépôt GitHub</a>
+                    <a href="https://github.com/olgadaheu254-bot/jQUERY_PROJECT_STARTING_FILES-master" class="project-link" target="_blank">Dépôt GitHub</a>  <!-- lien GitHub de Musique Magique -->
                 </div>
             </article>
             <article class="project-card">
-                <button type="button" class="play" data-game="jeux/rythme/forma.html" data-title="Boîte à rythmes">
+                <button type="button" class="play" data-game="jeux/rythme/forma.html" data-title="Boîte à rythmes">  <!-- Boîte à rythmes (page forma.html du dossier jeux/rythme) -->
                     <div class="photo" data-file="projet-rythme.png"><img src="../images/projet-rythme.png" alt="Aperçu du projet Boîte à rythmes" onerror="this.remove()"></div>
                     <span class="play-label">Jouer</span>
                 </button>
                 <div class="project-content">
-                    <h3>Boîte à rythmes</h3>
+                    <h3>Boîte à rythmes</h3>  <!-- nom du projet -->
                     <p>Les touches A, Z, E et R jouent des percussions et changent la couleur du fond.</p>
                     <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
-                    <a href="https://github.com/olgadaheu254-bot/jquery-projet" class="project-link" target="_blank">Dépôt GitHub</a>
+                    <a href="https://github.com/olgadaheu254-bot/jquery-projet" class="project-link" target="_blank">Dépôt GitHub</a>  <!-- lien GitHub de la boîte à rythmes -->
                 </div>
             </article>
         </div>
     </section>
 
+   <!-- ==================== SECTION VEILLE ==================== -->
    <!-- Veille technologique -->
-<section id="veille">
+<section id="veille">  <!-- section Veille technologique -->
     <h2>Veille technologique</h2>
 
-    <div class="veille-content">
+    <div class="veille-content">  <!-- conteneur du contenu de la veille -->
 
-        <div class="veille-intro">
+        <div class="veille-intro">  <!-- paragraphe d'introduction -->
             Ma veille porte sur les <strong>cyberattaques contre les hôpitaux connectés</strong> — ransomware,
             intrusions réseau, appareils médicaux compromis. Un sujet à la croisée de la technique, de l'éthique
             et de la réglementation, avec des incidents réels en France de plus en plus fréquents.
-            Je suis cette actualité via des <strong>alertes Google</strong> configurées sur des mots-clés ciblés,
-            dont voici quelques exemples reçus dans ma boîte mail.
         </div>
 
-        <h3 class="veille-section-label">Les alertes que j'ai reçues</h3>
+        <div class="veille-question">  <!-- question 1 : un bloc par question (titre h3 + paragraphes) -->
+            <h3>Pourquoi avoir choisi cette veille ?</h3>  <!-- question 1 -->
+            <p>Les hôpitaux gardent des données parmi les plus sensibles qui existent : identité, numéro de sécurité sociale, comptes rendus d'examens. Quand ils sont attaqués, ce n'est pas seulement un problème informatique, c'est aussi un problème pour les soins.</p>
+            <p>L'attaque de l'hôpital de Corbeil-Essonnes en août 2022 en est un bon exemple : les logiciels de l'hôpital sont devenus inaccessibles, le plan blanc a été déclenché, puis des données de patients ont été publiées en ligne par les pirates.</p>
+            <p>C'est un sujet qui m'intéresse aussi parce qu'il touche à ce que je fais en BTS SLAM : les applications que je développe stockent elles aussi des données personnelles (comptes, adresses, commandes). Comprendre comment les attaques réussissent m'aide à mieux protéger mes propres applications.</p>
+        </div>
 
-        <div class="veille-screenshots">
-            <a class="shot" href="../images/1.png" target="_blank">
+        <div class="veille-question">
+            <h3>Comment l'automatiser ?</h3>  <!-- question 2 -->
+            <p>Je ne cherche pas l'information à la main tous les jours : je laisse <strong>Google Alertes</strong> la chercher pour moi. J'ai configuré des alertes sur des mots-clés ciblés (par exemple « cyberattaque hôpital », « ransomware santé »), et les articles correspondants arrivent directement dans ma boîte mail.</p>
+            <p>J'ajoute à cela des sites spécialisés et des forums de sécurité informatique, que je consulte pour approfondir les sujets qui reviennent dans mes alertes.</p>
+        </div>
+
+        <h3 class="veille-section-label">Les alertes que j'ai reçues</h3>  <!-- sous-titre au-dessus de la capture -->
+
+        <div class="veille-screenshots">  <!-- zone de la capture d'écran ; elle est maintenant petite grâce à la dernière règle .veille-screenshots de style.css -->
+            <a class="shot" href="../images/1.png" target="_blank">  <!-- la capture est cliquable : elle s'ouvre en grand (images/1.png) dans un nouvel onglet -->
                 <div class="photo" data-file="1.png"><img src="../images/1.png" alt="Capture de l'alerte Google 1" onerror="this.remove()"></div>
-                <span>Alerte 1, le 18/05/2026</span>
+                <span>Alerte 1, le 18/05/2026</span>  <!-- légende sous la capture -->
             </a>
-          
         </div>
-        <a href="https://www.google.fr/alerts" class="ghost-button" target="_blank">Ouvrir Google Alertes</a>
+        <a href="https://www.google.fr/alerts" class="ghost-button" target="_blank">Ouvrir Google Alertes</a>  <!-- bouton vers Google Alertes -->
+
+        <div class="veille-question veille-apport">  <!-- question 3 ; veille-apport ajoute un peu d'espace au-dessus -->
+            <h3>Qu'est-ce qu'elle m'a apporté ?</h3>  <!-- question 3 -->
+            <p><strong>Dans mes projets</strong>, des réflexes de sécurité que j'applique concrètement :</p>
+            <ul>
+                <li><strong>Site e-commerce HairRoots :</strong> mots de passe hachés (password_hash), requêtes SQL préparées avec PDO, lien de réinitialisation du mot de passe avec un jeton aléatoire à durée limitée, pages d'administration réservées au rôle « admin ».</li>
+                <li><strong>Application SAV :</strong> mots de passe hachés avec BCrypt, requêtes SQL paramétrées, droits différents pour le client et pour l'agent.</li>
+            </ul>
+            <p><strong>Dans ma vie de tous les jours</strong>, plus de vigilance : je me méfie des e-mails et des liens suspects, j'utilise des mots de passe différents selon les services et je fais les mises à jour de mes appareils.</p>
+            <p><strong>Dans ma façon de travailler</strong>, j'ai pris l'habitude de lire l'actualité technique, de comparer plusieurs sources et de garder ce qui est fiable.</p>
+        </div>
     </div>
 </section>
+    <!-- ==================== SECTION CONTACT ==================== -->
     <!-- Contact -->
-    <section id="contact">
+    <section id="contact">  <!-- section Me contacter -->
         <h2>Me contacter</h2>
-        <div class="contact-content">
-            <div class="contact-info">
+        <div class="contact-content">  <!-- deux colonnes : coordonnées à gauche, formulaire à droite -->
+            <div class="contact-info">  <!-- colonne des coordonnées -->
                 <div class="contact-item">
                     <div>
                         <strong>Email</strong>
-                        <p><a href="mailto:olgadaheu254@gmail.com">olgadaheu254@gmail.com</a></p>
+                        <p><a href="mailto:olgadaheu254@gmail.com">olgadaheu254@gmail.com</a></p>  <!-- mailto: ouvre la messagerie pour t'écrire -->
                     </div>
                 </div>
                 <div class="contact-item">
                     <div>
                         <strong>LinkedIn</strong>
-                        <p><a href="https://linkedin.com/in/Olga Daheu" target="_blank">linkedin.com/in/Olga Daheu</a></p>
+                        <p><a href="https://linkedin.com/in/Olga Daheu" target="_blank">linkedin.com/in/Olga Daheu</a></p>  <!-- lien LinkedIn (attention : l'adresse contient un espace, vérifie-la sur ton vrai profil) -->
                     </div>
                 </div>
                 <div class="contact-item">
                     <div>
                         <strong>GitHub</strong>
-                        <p><a href="https://github.com/olgadaheu254-bot" target="_blank">github.com/olgadaheu254-bot</a></p>
+                        <p><a href="https://github.com/olgadaheu254-bot" target="_blank">github.com/olgadaheu254-bot</a></p>  <!-- lien vers ton profil GitHub -->
                     </div>
                 </div>
-                <div class="contact-cv">
+                <div class="contact-cv">  <!-- bouton de téléchargement du CV (ces deux liens sont l'un dans l'autre, tel que tu l'avais écrit) -->
                     <a href="../images/cvpro.pdf" class="cta-button">
                         <a href="../images/cvpro1.pdf" class="cta-button"></a>
                          Télécharger mes CV
                     </a>
                 </div>
             </div>
-            <form class="contact-form" id="contactForm" novalidate>
+            <form class="contact-form" id="contactForm" novalidate>  <!-- le formulaire ; id="contactForm" : index.js le vérifie puis ouvre la messagerie ; novalidate : c'est index.js qui vérifie, pas le navigateur -->
                 <div class="form-group">
-                    <label for="name">Nom *</label>
-                    <input type="text" id="name" name="name" placeholder="Votre nom" required>
-                    <span class="error" id="nameError"></span>
+                    <label for="name">Nom *</label>  <!-- étiquette liée au champ id="name" -->
+                    <input type="text" id="name" name="name" placeholder="Votre nom" required>  <!-- champ texte : le nom ; placeholder = texte grisé d'aide -->
+                    <span class="error" id="nameError"></span>  <!-- l'endroit où index.js écrit l'erreur du nom -->
                 </div>
                 <div class="form-group">
                     <label for="email">Email *</label>
-                    <input type="email" id="email" name="email" placeholder="votre@email.com" required>
-                    <span class="error" id="emailError"></span>
+                    <input type="email" id="email" name="email" placeholder="votre@email.com" required>  <!-- champ e-mail -->
+                    <span class="error" id="emailError"></span>  <!-- erreur de l'e-mail -->
                 </div>
                 <div class="form-group">
                     <label for="message">Message *</label>
-                    <textarea id="message" name="message" placeholder="Votre message..." required></textarea>
-                    <span class="error" id="messageError"></span>
+                    <textarea id="message" name="message" placeholder="Votre message..." required></textarea>  <!-- zone de texte : le message -->
+                    <span class="error" id="messageError"></span>  <!-- erreur du message -->
                 </div>
-                <button type="submit" class="cta-button">Envoyer par e-mail</button>
-                <div id="successMessage" class="success-message" style="display: none;">
+                <button type="submit" class="cta-button">Envoyer par e-mail</button>  <!-- bouton d'envoi : déclenche la vérification dans index.js -->
+                <div id="successMessage" class="success-message" style="display: none;">  <!-- message de réussite, caché au départ (display: none), affiché par index.js -->
                     Votre messagerie va s'ouvrir : il ne reste qu'à envoyer le message.
                 </div>
             </form>
         </div>
     </section>
 
-    <button type="button" id="scrollTop" class="scroll-top" aria-label="Revenir en haut">↑</button>
+    <button type="button" id="scrollTop" class="scroll-top" aria-label="Revenir en haut">↑</button>  <!-- bouton flèche « revenir en haut » ; index.js l'affiche quand on descend -->
 
+    <!-- FENÊTRE DE JEU : une seule fenêtre pour tous les jeux et la vidéo. index.js y charge le jeu choisi. -->
     <!-- Fenêtre de jeu, commune à tous les jeux -->
-    <dialog id="gameWindow" aria-labelledby="gameTitle">
-        <div class="game-bar">
-            <h3 id="gameTitle"></h3>
-            <button type="button" id="gameClose" class="ghost-button">Fermer</button>
+    <dialog id="gameWindow" aria-labelledby="gameTitle">  <!-- fenêtre qui s'ouvre au-dessus de la page -->
+        <div class="game-bar">  <!-- barre du haut de la fenêtre -->
+            <h3 id="gameTitle"></h3>  <!-- titre du jeu, rempli par index.js -->
+            <button type="button" id="gameClose" class="ghost-button">Fermer</button>  <!-- bouton pour fermer la fenêtre -->
         </div>
-        <div class="game-screen"><iframe id="gameFrame" title="Jeu"></iframe></div>
+        <div class="game-screen"><iframe id="gameFrame" title="Jeu"></iframe></div>  <!-- l'écran du jeu ; l'iframe est la page du jeu affichée à l'intérieur -->
     </dialog>
 
-    <script src="index.js"></script>
-</body> 
-</html>
+    <script src="index.js"></script>  <!-- le JavaScript du site (défilement, menu actif, formulaire, fenêtre de jeu) -->
+</body>   <!-- fin du corps de la page -->
+</html>  <!-- fin du fichier -->
